@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Killer Store | Sites & Bots Profissionais</title>
+  
+  <!-- Fontes do Google -->
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800;900&family=Rajdhani:wght@300;400;500;600;700&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+  
+  <!-- Link para o arquivo CSS externo -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <canvas id="starfield"></canvas>
+  <div class="bg-glow"></div>
+  <div class="scanlines"></div>
+
+  <nav class="navbar">
+    <a href="#home" class="logo">
+      <div class="logo-icon-container">
+        <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="logoGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" style="stop-color:#00f0ff;stop-opacity:1" />
+              <stop offset="100%" style="stop-color:#0080ff;stop-opacity:1" />
+            </linearGradient>
+            <filter id="logoGlow"><feGaussianBlur stdDeviation="3" result="blur"/><feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+          </defs>
+          <polygon points="50,5 90,25 90,75 50,95 10,75 10,25" fill="none" stroke="url(#logoGrad)" stroke-width="2" filter="url(#logoGlow)"><animateTransform attributeName="transform" type="rotate" from="0 50 50" to="360 50 50" dur="20s" repeatCount="indefinite"/></polygon>
+          <polygon points="50,20 75,32 75,68 50,80 25,68 25,32" fill="rgba(0, 240, 255, 0.1)" stroke="url(#logoGrad)" stroke-width="1.5" filter="url(#logoGlow)"><animateTransform attributeName="transform" type="rotate" from="360 50 50" to="0 50 50" dur="15s" repeatCount="indefinite"/></polygon>
+          <text x="50" y="58" text-anchor="middle" fill="url(#logoGrad)" font-size="32" font-weight="900" font-family="Orbitron" filter="url(#logoGlow)">K</text>
+          <circle cx="50" cy="5" r="3" fill="#00f0ff" filter="url(#logoGlow)"><animateTransform attributeName="transform" type="rotate" from="0 50 50" to="360 50 50" dur="8s" repeatCount="indefinite"/></circle>
+          <circle cx="90" cy="25" r="2" fill="#b537f2" filter="url(#logoGlow)"><animateTransform attributeName="transform" type="rotate" from="0 50 50" to="360 50 50" dur="12s" repeatCount="indefinite"/></circle>
+        </svg>
+      </div>
+      <span class="logo-text">KILLER STORE</span>
+    </a>
+
+    <ul class="nav-links">
+      <li><a href="#home"><svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>Início</a></li>
+      <li><a href="#produtos"><svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 16V8a2 2 0 00-1-1.73l-7-4a2 2 0 00-2 0l-7 4A2 2 0 003 8v8a2 2 0 001 1.73l7 4a2 2 0 002 0l7-4A2 2 0 0021 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg>Produtos</a></li>
+      <li><a href="#portfolio"><svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="7" width="20" height="14" rx="2" ry="2"/><path d="M16 21V5a2 2 0 00-2-2h-4a2 2 0 00-2 2v16"/></svg>Portfólio</a></li>
+      <li><a href="#faq"><svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 015.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>FAQ</a></li>
+    </ul>
+
+    <div class="nav-actions">
+      <button class="cart-btn" onclick="openCart()">
+        <svg class="cart-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 002 1.61h9.72a2 2 0 002-1.61L23 6H6"/></svg>
+        Carrinho <span class="cart-count" id="cartCount">0</span>
+      </button>
+      <a href="https://discord.gg/JJFfvUVMg" target="_blank" class="discord-btn">
+        <svg class="discord-icon" viewBox="0 0 24 24" fill="currentColor"><path d="M20.317 4.37a19.791 19.791 0 00-4.885-1.515.074.074 0 00-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 00-5.487 0 12.64 12.64 0 00-.617-1.25.077.077 0 00-.079-.037A19.736 19.736 0 003.677 4.37a.07.07 0 00-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 00.031.057 19.9 19.9 0 005.993 3.03.078.078 0 00.084-.028c.462-.63.874-1.295 1.226-1.994a.076.076 0 00-.041-.106 13.107 13.107 0 01-1.872-.892.077.077 0 01-.008-.128 10.2 10.2 0 00.372-.292.074.074 0 01.077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 01.078.01c.12.098.246.198.373.292a.077.077 0 01-.006.127 12.299 12.299 0 01-1.873.892.077.077 0 00-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 00.084.028 19.839 19.839 0 006.002-3.03.077.077 0 00.032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 00-.031-.03zM8.02 15.33c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.956-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.956 2.418-2.157 2.418zm7.975 0c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.946 2.418-2.157 2.418z"/></svg>
+        Discord
+      </a>
+    </div>
+  </nav>
+
+  <section class="hero" id="home">
+    <div class="hero-content">
+      <div class="hero-badge"><span class="badge-dot"></span><span>Sistema Online • Atendimento 24/7</span></div>
+      <h1>TECNOLOGIA FEITA PARA<br><span class="gradient-text">ELEVAR SUA COMUNIDADE</span></h1>
+      <p>Bots, sites e sistemas desenvolvidos para a identidade do seu projeto. Encontre a solução ideal para seu servidor.</p>
+      <div class="hero-buttons">
+        <a href="#produtos" class="btn-primary">Ver Produtos →</a>
+        <a href="#portfolio" class="btn-secondary">Portfólio</a>
+      </div>
+      <div class="stats">
+        <div class="stat-item"><div class="stat-number">150+</div><div class="stat-label">Clientes</div></div>
+        <div class="stat-item"><div class="stat-number">500+</div><div class="stat-label">Projetos</div></div>
+        <div class="stat-item"><div class="stat-number">99%</div><div class="stat-label">Satisfação</div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="produtos">
+    <div class="section-header fade-in">
+      <div class="section-label">Catálogo de Serviços</div>
+      <h2 class="section-title">NOSSOS PACOTES</h2>
+      <p class="section-subtitle">Bots, sites e sistemas personalizados. Todos os planos são mensais.</p>
+    </div>
+
+    <div class="products-grid">
+
+      <!-- Produto 1 -->
+      <div class="product-card fade-in">
+        <div class="card-grid"></div>
+        <div class="mouse-glow"></div>
+        <div class="scanner-line"></div>
+        <div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+        <div class="product-image">
+          <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+            <defs><linearGradient id="tg1" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" style="stop-color:#00f0ff;stop-opacity:1"/><stop offset="100%" style="stop-color:#0080ff;stop-opacity:1"/></linearGradient><filter id="glow1"><feGaussianBlur stdDeviation="3" result="blur"/><feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>
+            <circle cx="100" cy="100" r="70" fill="none" stroke="url(#tg1)" stroke-width="1" opacity="0.3" filter="url(#glow1)"><animate attributeName="r" values="65;75;65" dur="3s" repeatCount="indefinite"/></circle>
+            <circle cx="100" cy="100" r="55" fill="none" stroke="#00f0ff" stroke-width="1" opacity="0.5" stroke-dasharray="4 4"><animateTransform attributeName="transform" type="rotate" from="0 100 100" to="360 100 100" dur="10s" repeatCount="indefinite"/></circle>
+            <rect x="60" y="70" width="80" height="55" rx="8" fill="none" stroke="url(#tg1)" stroke-width="3" filter="url(#glow1)"/>
+            <path d="M 70 95 L 130 95 M 70 110 L 110 110" stroke="#00f0ff" stroke-width="2" stroke-linecap="round" opacity="0.8"/>
+            <circle cx="135" cy="75" r="15" fill="#ff006e" filter="url(#glow1)"><animate attributeName="r" values="13;17;13" dur="2s" repeatCount="indefinite"/></circle>
+            <text x="135" y="80" text-anchor="middle" fill="#fff" font-size="14" font-weight="bold" font-family="Orbitron">1</text>
+            <circle cx="40" cy="60" r="2" fill="#00f0ff" filter="url(#glow1)"><animate attributeName="opacity" values="0;1;0" dur="2s" repeatCount="indefinite"/></circle>
+            <circle cx="160" cy="140" r="2" fill="#b537f2" filter="url(#glow1)"><animate attributeName="opacity" values="0;1;0" dur="2.5s" repeatCount="indefinite"/></circle>
+          </svg>
+        </div>
+        <div class="product-body">
+          <span class="product-tag">🤖 Bot Discord</span>
+          <h3>BOT TICKET</h3>
+          <p class="description">Sistema completo de tickets para suporte no seu servidor Discord.</p>
+          <ul class="product-features">
+            <li><span class="feature-check">✓</span> Criação de tickets por categoria</li>
+            <li><span class="feature-check">✓</span> Transcrição automática</li>
+            <li><span class="feature-check">✓</span> Painel administrativo</li>
+            <li><span class="feature-check">✓</span> Suporte 24/7</li>
+          </ul>
+          <div class="product-footer">
+            <div class="product-price"><span class="price-old">R$ 19,99</span><span class="price-current">R$ 14,99 <span class="price-period">/mês</span></span></div>
+            <button class="buy-btn" onclick="addToCart('Bot Ticket', 14.99)">+ Carrinho</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Produto 2 -->
+      <div class="product-card featured fade-in">
+        <div class="card-grid"></div>
+        <div class="mouse-glow"></div>
+        <div class="scanner-line"></div>
+        <div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+        <div class="product-image">
+          <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+            <defs><linearGradient id="st1" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" style="stop-color:#ff006e;stop-opacity:1"/><stop offset="100%" style="stop-color:#b537f2;stop-opacity:1"/></linearGradient><filter id="glow2"><feGaussianBlur stdDeviation="4" result="blur"/><feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>
+            <circle cx="100" cy="100" r="30" fill="none" stroke="#ff006e" stroke-width="2" opacity="0.6" filter="url(#glow2)"><animate attributeName="r" values="30;70" dur="2s" repeatCount="indefinite"/><animate attributeName="opacity" values="0.8;0" dur="2s" repeatCount="indefinite"/></circle>
+            <circle cx="100" cy="100" r="30" fill="none" stroke="#b537f2" stroke-width="2" opacity="0.6" filter="url(#glow2)"><animate attributeName="r" values="30;70" dur="2s" begin="0.5s" repeatCount="indefinite"/><animate attributeName="opacity" values="0.8;0" dur="2s" begin="0.5s" repeatCount="indefinite"/></circle>
+            <circle cx="100" cy="100" r="30" fill="url(#st1)" filter="url(#glow2)"/>
+            <polygon points="92,88 92,112 112,100" fill="#fff"/>
+            <rect x="55" y="50" width="40" height="18" rx="3" fill="#ff006e" filter="url(#glow2)"/>
+            <text x="75" y="63" text-anchor="middle" fill="#fff" font-size="10" font-weight="bold" font-family="Orbitron">LIVE</text>
+            <circle cx="62" cy="59" r="3" fill="#fff"><animate attributeName="opacity" values="1;0;1" dur="1s" repeatCount="indefinite"/></circle>
+            <circle cx="45" cy="140" r="2" fill="#ff006e" filter="url(#glow2)"><animate attributeName="opacity" values="0;1;0" dur="1.5s" repeatCount="indefinite"/></circle>
+            <circle cx="155" cy="60" r="2" fill="#b537f2" filter="url(#glow2)"><animate attributeName="opacity" values="0;1;0" dur="2s" repeatCount="indefinite"/></circle>
+          </svg>
+        </div>
+        <div class="product-body">
+          <span class="product-tag popular">🔥 Mais Vendido</span>
+          <h3>BOT STREAMER</h3>
+          <p class="description">Bot ideal para streamers com notificações, alerts e integração Twitch/YouTube.</p>
+          <ul class="product-features">
+            <li><span class="feature-check">✓</span> Notificações de live</li>
+            <li><span class="feature-check">✓</span> Sistema de pontos</li>
+            <li><span class="feature-check">✓</span> Comandos personalizados</li>
+            <li><span class="feature-check">✓</span> Integração total</li>
+          </ul>
+          <div class="product-footer">
+            <div class="product-price"><span class="price-old">R$ 22,99</span><span class="price-current">R$ 14,99 <span class="price-period">/mês</span></span></div>
+            <button class="buy-btn" onclick="addToCart('Bot Streamer', 14.99)">+ Carrinho</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Produto 3 -->
+      <div class="product-card fade-in">
+        <div class="card-grid"></div>
+        <div class="mouse-glow"></div>
+        <div class="scanner-line"></div>
+        <div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+        <div class="product-image">
+          <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+            <defs><linearGradient id="fc1" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" style="stop-color:#00ff88;stop-opacity:1"/><stop offset="100%" style="stop-color:#00f0ff;stop-opacity:1"/></linearGradient><filter id="glow3"><feGaussianBlur stdDeviation="3" result="blur"/><feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>
+            <path d="M 100 50 L 140 70 L 140 110 Q 140 140 100 160 Q 60 140 60 110 L 60 70 Z" fill="none" stroke="url(#fc1)" stroke-width="3" filter="url(#glow3)"/>
+            <line x1="70" y1="70" x2="130" y2="130" stroke="#00ff88" stroke-width="3" stroke-linecap="round" filter="url(#glow3)"/>
+            <line x1="130" y1="70" x2="70" y2="130" stroke="#00ff88" stroke-width="3" stroke-linecap="round" filter="url(#glow3)"/>
+            <polygon points="100,85 103,95 113,95 105,102 108,112 100,106 92,112 95,102 87,95 97,95" fill="#00ff88" filter="url(#glow3)"><animateTransform attributeName="transform" type="rotate" from="0 100 100" to="360 100 100" dur="8s" repeatCount="indefinite"/></polygon>
+            <circle cx="100" cy="100" r="50" fill="none" stroke="#00f0ff" stroke-width="1" stroke-dasharray="8 4" opacity="0.5"><animateTransform attributeName="transform" type="rotate" from="360 100 100" to="0 100 100" dur="15s" repeatCount="indefinite"/></circle>
+            <circle cx="50" cy="100" r="2" fill="#00ff88" filter="url(#glow3)"><animate attributeName="opacity" values="0;1;0" dur="2s" repeatCount="indefinite"/></circle>
+            <circle cx="150" cy="100" r="2" fill="#00f0ff" filter="url(#glow3)"><animate attributeName="opacity" values="0;1;0" dur="2.5s" repeatCount="indefinite"/></circle>
+          </svg>
+        </div>
+        <div class="product-body">
+          <span class="product-tag">🤖 Bot Discord</span>
+          <h3>BOT FACÇÃO</h3>
+          <p class="description">Sistema de facções completo com guerras, ranking e economia para servidores.</p>
+          <ul class="product-features">
+            <li><span class="feature-check">✓</span> Criação de facções</li>
+            <li><span class="feature-check">✓</span> Sistema de guerras</li>
+            <li><span class="feature-check">✓</span> Ranking e estatísticas</li>
+            <li><span class="feature-check">✓</span> Comandos personalizados</li>
+          </ul>
+          <div class="product-footer">
+            <div class="product-price"><span class="price-current">R$ 29,99 <span class="price-period">/mês</span></span></div>
+            <button class="buy-btn" onclick="addToCart('Bot Facção', 29.99)">+ Carrinho</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Produto 4 -->
+      <div class="product-card fade-in">
+        <div class="card-grid"></div>
+        <div class="mouse-glow"></div>
+        <div class="scanner-line"></div>
+        <div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+        <div class="product-image">
+          <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+            <defs><linearGradient id="sb1" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" style="stop-color:#b537f2;stop-opacity:1"/><stop offset="100%" style="stop-color:#00f0ff;stop-opacity:1"/></linearGradient><filter id="glow4"><feGaussianBlur stdDeviation="3" result="blur"/><feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>
+            <rect x="50" y="60" width="100" height="70" rx="4" fill="none" stroke="url(#sb1)" stroke-width="3" filter="url(#glow4)"/>
+            <rect x="58" y="68" width="84" height="54" rx="2" fill="rgba(181, 55, 242, 0.1)"/>
+            <rect x="65" y="75" width="40" height="4" rx="2" fill="#b537f2" opacity="0.8"/>
+            <rect x="65" y="83" width="60" height="3" rx="1.5" fill="#00f0ff" opacity="0.6"/>
+            <rect x="65" y="90" width="50" height="3" rx="1.5" fill="#00f0ff" opacity="0.6"/>
+            <rect x="65" y="100" width="30" height="12" rx="2" fill="#00f0ff" opacity="0.8"/>
+            <line x1="100" y1="130" x2="100" y2="145" stroke="#b537f2" stroke-width="3"/>
+            <line x1="80" y1="145" x2="120" y2="145" stroke="#b537f2" stroke-width="3" stroke-linecap="round"/>
+            <rect x="100" y="100" width="2" height="12" fill="#00ff88"><animate attributeName="opacity" values="1;0;1" dur="1s" repeatCount="indefinite"/></rect>
+            <circle cx="40" cy="80" r="2" fill="#b537f2" filter="url(#glow4)"><animate attributeName="opacity" values="0;1;0" dur="2s" repeatCount="indefinite"/></circle>
+            <circle cx="160" cy="120" r="2" fill="#00f0ff" filter="url(#glow4)"><animate attributeName="opacity" values="0;1;0" dur="2.5s" repeatCount="indefinite"/></circle>
+          </svg>
+        </div>
+        <div class="product-body">
+          <span class="product-tag site">🌐 Website</span>
+          <h3>SITE BÁSICO</h3>
+          <p class="description">Site profissional e responsivo para apresentar sua marca ou serviço.</p>
+          <ul class="product-features">
+            <li><span class="feature-check">✓</span> Design moderno</li>
+            <li><span class="feature-check">✓</span> 100% responsivo</li>
+            <li><span class="feature-check">✓</span> Otimizado para SEO</li>
+            <li><span class="feature-check">✓</span> Hospedagem inclusa</li>
+          </ul>
+          <div class="product-footer">
+            <div class="product-price"><span class="price-old">R$ 59,99</span><span class="price-current">R$ 39,99 <span class="price-period">/mês</span></span></div>
+            <button class="buy-btn" onclick="addToCart('Site Básico', 39.99)">+ Carrinho</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Produto 5 -->
+      <div class="product-card fade-in">
+        <div class="card-grid"></div>
+        <div class="mouse-glow"></div>
+        <div class="scanner-line"></div>
+        <div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+        <div class="product-image">
+          <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+            <defs><linearGradient id="sa1" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" style="stop-color:#00f0ff;stop-opacity:1"/><stop offset="100%" style="stop-color:#b537f2;stop-opacity:1"/></linearGradient><filter id="glow5"><feGaussianBlur stdDeviation="3" result="blur"/><feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>
+            <rect x="35" y="55" width="60" height="45" rx="3" fill="none" stroke="#00f0ff" stroke-width="2.5" filter="url(#glow5)"/>
+            <rect x="105" y="55" width="60" height="45" rx="3" fill="none" stroke="#b537f2" stroke-width="2.5" filter="url(#glow5)"/>
+            <polyline points="42,85 52,75 62,80 72,70 82,75 90,65" fill="none" stroke="#00f0ff" stroke-width="2" filter="url(#glow5)"/>
+            <rect x="112" y="62" width="30" height="3" rx="1" fill="#b537f2" opacity="0.8"/>
+            <rect x="112" y="68" width="45" height="3" rx="1" fill="#00f0ff" opacity="0.6"/>
+            <rect x="112" y="74" width="25" height="3" rx="1" fill="#00f0ff" opacity="0.6"/>
+            <rect x="112" y="80" width="40" height="3" rx="1" fill="#b537f2" opacity="0.8"/>
+            <line x1="65" y1="100" x2="65" y2="110" stroke="#00f0ff" stroke-width="2"/>
+            <line x1="50" y1="110" x2="80" y2="110" stroke="#00f0ff" stroke-width="2" stroke-linecap="round"/>
+            <line x1="135" y1="100" x2="135" y2="110" stroke="#b537f2" stroke-width="2"/>
+            <line x1="120" y1="110" x2="150" y2="110" stroke="#b537f2" stroke-width="2" stroke-linecap="round"/>
+            <line x1="95" y1="77" x2="105" y2="77" stroke="#00ff88" stroke-width="2" stroke-dasharray="3 2"><animate attributeName="stroke-dashoffset" from="0" to="-10" dur="1s" repeatCount="indefinite"/></line>
+            <circle cx="30" cy="130" r="2" fill="#00f0ff" filter="url(#glow5)"><animate attributeName="opacity" values="0;1;0" dur="2s" repeatCount="indefinite"/></circle>
+            <circle cx="170" cy="70" r="2" fill="#b537f2" filter="url(#glow5)"><animate attributeName="opacity" values="0;1;0" dur="2.5s" repeatCount="indefinite"/></circle>
+          </svg>
+        </div>
+        <div class="product-body">
+          <span class="product-tag site">🌐 Website</span>
+          <h3>SITE AVANÇADO</h3>
+          <p class="description">Site com múltiplas páginas, formulários e painel administrativo.</p>
+          <ul class="product-features">
+            <li><span class="feature-check">✓</span> Tudo do Site Básico</li>
+            <li><span class="feature-check">✓</span> Múltiplas páginas</li>
+            <li><span class="feature-check">✓</span> Formulários interativos</li>
+            <li><span class="feature-check">✓</span> Painel admin</li>
+          </ul>
+          <div class="product-footer">
+            <div class="product-price"><span class="price-current">R$ 99,99 <span class="price-period">/mês</span></span></div>
+            <button class="buy-btn" onclick="addToCart('Site Avançado', 99.99)">+ Carrinho</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Produto 6 -->
+      <div class="product-card fade-in">
+        <div class="card-grid"></div>
+        <div class="mouse-glow"></div>
+        <div class="scanner-line"></div>
+        <div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+        <div class="product-image">
+          <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+            <defs><linearGradient id="sc1" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" style="stop-color:#ff006e;stop-opacity:1"/><stop offset="50%" style="stop-color:#b537f2;stop-opacity:1"/><stop offset="100%" style="stop-color:#00f0ff;stop-opacity:1"/></linearGradient><filter id="glow6"><feGaussianBlur stdDeviation="4" result="blur"/><feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>
+            <circle cx="100" cy="90" r="35" fill="none" stroke="url(#sc1)" stroke-width="3" filter="url(#glow6)"/>
+            <circle cx="100" cy="90" r="25" fill="rgba(181, 55, 242, 0.15)" stroke="#b537f2" stroke-width="1.5"/>
+            <rect x="88" y="78" width="24" height="6" rx="1" fill="#00f0ff"/>
+            <rect x="88" y="87" width="24" height="6" rx="1" fill="#b537f2"/>
+            <rect x="88" y="96" width="24" height="6" rx="1" fill="#ff006e"/>
+            <line x1="65" y1="90" x2="30" y2="60" stroke="#00f0ff" stroke-width="1.5" opacity="0.7"/>
+            <line x1="135" y1="90" x2="170" y2="60" stroke="#b537f2" stroke-width="1.5" opacity="0.7"/>
+            <line x1="100" y1="125" x2="100" y2="155" stroke="#ff006e" stroke-width="1.5" opacity="0.7"/>
+            <line x1="75" y1="115" x2="45" y2="140" stroke="#00ff88" stroke-width="1.5" opacity="0.7"/>
+            <line x1="125" y1="115" x2="155" y2="140" stroke="#00ff88" stroke-width="1.5" opacity="0.7"/>
+            <rect x="22" y="52" width="16" height="12" rx="2" fill="none" stroke="#00f0ff" stroke-width="1.5" filter="url(#glow6)"/>
+            <rect x="162" y="52" width="16" height="12" rx="2" fill="none" stroke="#b537f2" stroke-width="1.5" filter="url(#glow6)"/>
+            <rect x="92" y="155" width="16" height="12" rx="2" fill="none" stroke="#ff006e" stroke-width="1.5" filter="url(#glow6)"/>
+            <circle cx="45" cy="140" r="8" fill="none" stroke="#00ff88" stroke-width="1.5" filter="url(#glow6)"/>
+            <circle cx="155" cy="140" r="8" fill="none" stroke="#00ff88" stroke-width="1.5" filter="url(#glow6)"/>
+            <circle cx="50" cy="75" r="2" fill="#00f0ff" filter="url(#glow6)"><animate attributeName="cx" values="65;30" dur="2s" repeatCount="indefinite"/><animate attributeName="cy" values="90;60" dur="2s" repeatCount="indefinite"/></circle>
+            <circle cx="150" cy="75" r="2" fill="#b537f2" filter="url(#glow6)"><animate attributeName="cx" values="135;170" dur="2s" repeatCount="indefinite"/><animate attributeName="cy" values="90;60" dur="2s" repeatCount="indefinite"/></circle>
+            <circle cx="100" cy="90" r="45" fill="none" stroke="#00f0ff" stroke-width="1" stroke-dasharray="4 6" opacity="0.4"><animateTransform attributeName="transform" type="rotate" from="0 100 90" to="360 100 90" dur="12s" repeatCount="indefinite"/></circle>
+          </svg>
+        </div>
+        <div class="product-body">
+          <span class="product-tag site">🌐 Website Premium</span>
+          <h3>SITE COMPLETO</h3>
+          <p class="description">Projeto completo com e-commerce, login, banco de dados e integrações.</p>
+          <ul class="product-features">
+            <li><span class="feature-check">✓</span> Tudo do Site Avançado</li>
+            <li><span class="feature-check">✓</span> E-commerce / Loja</li>
+            <li><span class="feature-check">✓</span> Login e banco de dados</li>
+            <li><span class="feature-check">✓</span> Integrações API</li>
+          </ul>
+          <div class="product-footer">
+            <div class="product-price"><span class="price-current">R$ 149,99 <span class="price-period">/mês</span></span></div>
+            <button class="buy-btn" onclick="addToCart('Site Completo', 149.99)">+ Carrinho</button>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="footer-logo">KILLER STORE</div>
+    <p class="footer-text">Sites & Bots • Tecnologia de ponta para sua comunidade</p>
+    <a href="https://discord.gg/JJFfvUVMg" target="_blank" class="btn-primary">💬 Entrar no Discord</a>
+    <p class="footer-note">KILLER STORE • SITES & BOTS • Todos os planos são mensais.</p>
+  </footer>
+
+  <div class="modal-overlay" id="cartModal">
+    <div class="modal">
+      <div class="modal-header"><h3>🛒 SEU CARRINHO</h3><button class="modal-close" onclick="closeCart()">✕</button></div>
+      <div class="modal-body" id="cartBody"></div>
+    </div>
+  </div>
+
+  <!-- Link para o arquivo JavaScript externo -->
+  <script src="script.js"></script>
+</body>
+</html>
