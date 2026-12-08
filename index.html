@@ -7,43 +7,44 @@
   <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800;900&family=Rajdhani:wght@300;400;500;600;700&family=Share+Tech+Mono&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
   <style>
-    /* Estilos adicionais para o carrinho funcionar visualmente */
-    .modal-overlay { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.85); z-index: 1000; justify-content: center; align-items: center; backdrop-filter: blur(5px); }
-    .modal { background: #0a0a12; border: 1px solid #00f0ff; border-radius: 12px; padding: 24px; width: 90%; max-width: 500px; box-shadow: 0 0 30px rgba(0, 240, 255, 0.2); }
+    /* ====== FALLBACK: garante que NADA fique invisível ====== */
+    .fade-in { opacity: 1 !important; transform: none !important; visibility: visible !important; }
+    .fade-in.visible { opacity: 1 !important; transform: translateY(0) !important; }
+
+    /* ====== Estilos do Carrinho ====== */
+    .modal-overlay { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.85); z-index: 1000; justify-content: center; align-items: center; backdrop-filter: blur(5px); }
+    .modal { background: #0a0a12; border: 1px solid #00f0ff; border-radius: 12px; padding: 24px; width: 90%; max-width: 500px; box-shadow: 0 0 30px rgba(0,240,255,0.3); color: #fff; }
     .modal-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; border-bottom: 1px solid #333; padding-bottom: 10px; }
+    .modal-header h3 { font-family: 'Orbitron', sans-serif; color: #00f0ff; margin: 0; }
     .modal-close { background: none; border: none; color: #ff006e; font-size: 24px; cursor: pointer; }
     .cart-item { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; padding-bottom: 12px; border-bottom: 1px solid #222; }
     .remove-btn { background: #ff006e; color: white; border: none; border-radius: 4px; padding: 4px 8px; cursor: pointer; font-size: 12px; margin-left: 10px; }
-    .cart-total { font-size: 1.2em; font-weight: bold; text-align: right; margin-top: 20px; color: #00ff88; }
-    .buy-btn { cursor: pointer; border: none; font-family: 'Orbitron', sans-serif; }
+    .cart-total { font-size: 1.2em; font-weight: bold; text-align: right; margin-top: 20px; color: #00ff88; font-family: 'Orbitron', sans-serif; }
+    .buy-btn { cursor: pointer; border: none; font-family: 'Orbitron', sans-serif; transition: all 0.3s; }
+    .buy-btn:hover { transform: translateY(-2px); box-shadow: 0 0 15px rgba(0,240,255,0.5); }
   </style>
 </head>
 <body>
 
-  <!-- Background Effects -->
   <canvas id="starfield"></canvas>
   <div class="bg-glow"></div>
   <div class="scanlines"></div>
 
-  <!-- Navigation Bar -->
+  <!-- NAVBAR -->
   <nav class="navbar">
     <a href="#home" class="logo">
       <div class="logo-icon-container">
         <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
           <defs>
             <linearGradient id="logoGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-              <stop offset="0%" style="stop-color:#00f0ff;stop-opacity:1" />
-              <stop offset="100%" style="stop-color:#0080ff;stop-opacity:1" />
+              <stop offset="0%" style="stop-color:#00f0ff"/>
+              <stop offset="100%" style="stop-color:#0080ff"/>
             </linearGradient>
-            <filter id="logoGlow">
-              <feGaussianBlur stdDeviation="3" result="blur"/>
-              <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
-            </filter>
           </defs>
-          <polygon points="50,5 90,25 90,75 50,95 10,75 10,25" fill="none" stroke="url(#logoGrad)" stroke-width="2" filter="url(#logoGlow)">
+          <polygon points="50,5 90,25 90,75 50,95 10,75 10,25" fill="none" stroke="url(#logoGrad)" stroke-width="2">
             <animateTransform attributeName="transform" type="rotate" from="0 50 50" to="360 50 50" dur="20s" repeatCount="indefinite"/>
           </polygon>
-          <text x="50" y="58" text-anchor="middle" fill="url(#logoGrad)" font-size="32" font-weight="900" font-family="Orbitron" filter="url(#logoGlow)">K</text>
+          <text x="50" y="58" text-anchor="middle" fill="url(#logoGrad)" font-size="32" font-weight="900" font-family="Orbitron">K</text>
         </svg>
       </div>
       <span class="logo-text">KILLER STORE</span>
@@ -51,24 +52,22 @@
 
     <ul class="nav-links">
       <li><a href="#home">Início</a></li>
-      <li><a href="#servicos">Loja (Preços)</a></li>
+      <li><a href="#servicos">Loja</a></li>
       <li><a href="#portfolio">Portfólio</a></li>
     </ul>
 
     <div class="nav-actions">
-      <button class="cart-btn" onclick="openCart()">
-        🛒 Carrinho <span class="cart-count" id="cartCount">0</span>
-      </button>
+      <button class="cart-btn" onclick="openCart()">🛒 Carrinho <span class="cart-count" id="cartCount">0</span></button>
       <a href="https://discord.gg/JJFfvUVMg" target="_blank" class="discord-btn">Discord</a>
     </div>
   </nav>
 
-  <!-- Hero Section -->
+  <!-- HERO -->
   <section class="hero" id="home">
     <div class="hero-content">
       <div class="hero-badge"><span class="badge-dot"></span><span>Sistema Online • Atendimento 24/7</span></div>
       <h1>TECNOLOGIA FEITA PARA<br><span class="gradient-text">ELEVAR SUA COMUNIDADE</span></h1>
-      <p>Bots e sites desenvolvidos com a identidade do seu projeto. Confira nossos planos abaixo.</p>
+      <p>Bots e sites desenvolvidos com a identidade do seu projeto.</p>
       <div class="hero-buttons">
         <a href="#servicos" class="btn-primary">Ver Planos e Preços →</a>
         <a href="https://discord.gg/JJFfvUVMg" target="_blank" class="btn-secondary">Fale no Discord</a>
@@ -76,24 +75,20 @@
     </div>
   </section>
 
-  <!-- ========================================== -->
-  <!-- SEÇÃO DE VENDAS: SEUS PRODUTOS E PREÇOS -->
-  <!-- ========================================== -->
+  <!-- LOJA (PRODUTOS À VENDA) -->
   <section class="section" id="servicos">
-    <div class="section-header fade-in">
+    <div class="section-header">
       <div class="section-label">Loja</div>
       <h2 class="section-title">NOSSOS PLANOS E PREÇOS</h2>
       <p class="section-subtitle">Escolha o ideal para o seu projeto e adicione ao carrinho.</p>
     </div>
 
     <div class="products-grid">
-      
-      <!-- BOT FACÇÃO -->
-      <div class="product-card fade-in">
+      <div class="product-card">
         <div class="product-body">
           <span class="product-tag">⚔️ Mais Vendido</span>
           <h3>BOT FACÇÃO</h3>
-          <p class="description">Sistema completo de gestão de facções, guerras, membros e rankings.</p>
+          <p class="description">Gestão completa de facção: guerras, membros, rankings e log de batalhas.</p>
           <div class="product-footer">
             <div class="product-price"><span class="price-current">R$ 29,99</span></div>
             <button class="buy-btn" onclick="addToCart('Bot Facção', 29.99)">Adicionar ao Carrinho</button>
@@ -101,12 +96,11 @@
         </div>
       </div>
 
-      <!-- BOT TICKET -->
-      <div class="product-card fade-in">
+      <div class="product-card">
         <div class="product-body">
           <span class="product-tag">🎫 Essencial</span>
           <h3>BOT TICKET</h3>
-          <p class="description">Sistema de tickets organizado, com transcrição e suporte rápido.</p>
+          <p class="description">Sistema de tickets organizado com transcrição e suporte rápido.</p>
           <div class="product-footer">
             <div class="product-price"><span class="price-current">R$ 19,99</span></div>
             <button class="buy-btn" onclick="addToCart('Bot Ticket', 19.99)">Adicionar ao Carrinho</button>
@@ -114,12 +108,11 @@
         </div>
       </div>
 
-      <!-- BOT STREAMER -->
-      <div class="product-card fade-in">
+      <div class="product-card">
         <div class="product-body">
           <span class="product-tag">🔴 Ao Vivo</span>
           <h3>BOT STREAMER</h3>
-          <p class="description">Alertas de live, integração com Twitch/YouTube e cargos automáticos.</p>
+          <p class="description">Alertas de live, integração Twitch/YouTube e cargos automáticos.</p>
           <div class="product-footer">
             <div class="product-price"><span class="price-current">R$ 22,99</span></div>
             <button class="buy-btn" onclick="addToCart('Bot Streamer', 22.99)">Adicionar ao Carrinho</button>
@@ -127,12 +120,11 @@
         </div>
       </div>
 
-      <!-- SITE BÁSICO -->
-      <div class="product-card fade-in">
+      <div class="product-card">
         <div class="product-body">
           <span class="product-tag site">🌐 Entrada</span>
           <h3>SITE BÁSICO</h3>
-          <p class="description">Site de apresentação, responsivo e com design limpo para seu projeto.</p>
+          <p class="description">Site de apresentação, responsivo e com design limpo.</p>
           <div class="product-footer">
             <div class="product-price"><span class="price-current">R$ 59,99</span></div>
             <button class="buy-btn" onclick="addToCart('Site Básico', 59.99)">Adicionar ao Carrinho</button>
@@ -140,12 +132,11 @@
         </div>
       </div>
 
-      <!-- SITE AVANÇADO -->
-      <div class="product-card featured fade-in">
+      <div class="product-card featured">
         <div class="product-body">
           <span class="product-tag site">🚀 Recomendado</span>
           <h3>SITE AVANÇADO</h3>
-          <p class="description">Site com múltiplas páginas, animações modernas e painel administrativo.</p>
+          <p class="description">Múltiplas páginas, animações modernas e painel administrativo.</p>
           <div class="product-footer">
             <div class="product-price"><span class="price-current">R$ 99,99</span></div>
             <button class="buy-btn" onclick="addToCart('Site Avançado', 99.99)">Adicionar ao Carrinho</button>
@@ -153,80 +144,72 @@
         </div>
       </div>
 
-      <!-- SITE COMPLETO -->
-      <div class="product-card fade-in">
+      <div class="product-card">
         <div class="product-body">
           <span class="product-tag site">👑 Premium</span>
           <h3>SITE COMPLETO</h3>
-          <p class="description">Projeto sob medida, domínio, hospedagem inclusa por 1 ano e suporte VIP.</p>
+          <p class="description">Projeto sob medida, domínio, hospedagem 1 ano e suporte VIP.</p>
           <div class="product-footer">
             <div class="product-price"><span class="price-current">R$ 149,99</span></div>
             <button class="buy-btn" onclick="addToCart('Site Completo', 149.99)">Adicionar ao Carrinho</button>
           </div>
         </div>
       </div>
-
     </div>
   </section>
 
-  <!-- ========================================== -->
-  <!-- SEÇÃO PORTFÓLIO: SEUS TRABALHOS JÁ FEITOS -->
-  <!-- ========================================== -->
+  <!-- PORTFÓLIO (PROJETOS JÁ ENTREGUES) -->
   <section class="section" id="portfolio">
-    <div class="section-header fade-in">
+    <div class="section-header">
       <div class="section-label">Trabalhos Realizados</div>
       <h2 class="section-title">NOSSO PORTFÓLIO</h2>
-      <p class="section-subtitle">Confira a qualidade dos projetos que já desenvolvi.</p>
+      <p class="section-subtitle">Projetos reais que já desenvolvi.</p>
     </div>
 
     <div class="products-grid">
-      <!-- Projeto 1 -->
-      <div class="product-card fade-in">
+      <div class="product-card">
         <div class="product-body">
           <span class="product-tag popular">⚔️ Projeto Entregue</span>
           <h3>BOT MARKETADA</h3>
-          <p class="description">Bot desenvolvido para a facção Peste com sistema completo de gestão e guerras.</p>
+          <p class="description">Bot para a Facção Peste com sistema de gestão e guerras.</p>
           <div class="product-footer">
-            <div class="product-price"><span class="price-current" style="color: #00ff88;">✅ Concluído</span></div>
+            <div class="product-price"><span class="price-current" style="color:#00ff88;">✅ Concluído</span></div>
             <a href="https://discord.gg/be2AUzja" target="_blank" class="buy-btn" style="text-decoration:none; text-align:center;">Ver Projeto</a>
           </div>
         </div>
       </div>
 
-      <!-- Projeto 2 -->
-      <div class="product-card fade-in">
+      <div class="product-card">
         <div class="product-body">
           <span class="product-tag">🤖 Projeto Entregue</span>
           <h3>BOT KILLER STORE</h3>
-          <p class="description">Bot oficial da Killer Store com loja integrada e sistema de tickets.</p>
+          <p class="description">Bot oficial da loja com tickets e painel admin.</p>
           <div class="product-footer">
-            <div class="product-price"><span class="price-current" style="color: #00ff88;">✅ Concluído</span></div>
+            <div class="product-price"><span class="price-current" style="color:#00ff88;">✅ Concluído</span></div>
             <a href="https://discord.gg/JJFfvUVMg" target="_blank" class="buy-btn" style="text-decoration:none; text-align:center;">Ver Projeto</a>
           </div>
         </div>
       </div>
 
-      <!-- Projeto 3 -->
-      <div class="product-card fade-in">
+      <div class="product-card">
         <div class="product-body">
           <span class="product-tag site">🌐 Projeto Entregue</span>
           <h3>SITE DEMON SLAYER</h3>
-          <p class="description">Site oficial do projeto Demon Slayer com visual temático e responsivo.</p>
+          <p class="description">Site temático responsivo com animações suaves.</p>
           <div class="product-footer">
-            <div class="product-price"><span class="price-current" style="color: #00ff88;">✅ Concluído</span></div>
+            <div class="product-price"><span class="price-current" style="color:#00ff88;">✅ Concluído</span></div>
             <a href="https://killerxzz.github.io/xtreino-demon-slayer-oficial/" target="_blank" class="buy-btn" style="text-decoration:none; text-align:center;">Ver Site</a>
           </div>
         </div>
       </div>
 
-      <!-- Projeto 4 -->
-      <div class="product-card fade-in">
+      <div class="product-card">
         <div class="product-body">
           <span class="product-tag site">🌐 Projeto Entregue</span>
           <h3>SITE DEMON SLAYER INTENSIVO</h3>
-          <p class="description">Versão premium com múltiplas páginas, conteúdo intensivo e recursos avançados.</p>
+          <p class="description">Versão premium com múltiplas páginas e recursos avançados.</p>
           <div class="product-footer">
-            <div class="product-price"><span class="price-current" style="color: #00ff88;">✅ Concluído</span></div>
+            <div class="product-price"><span class="price-current" style="color:#00ff88;">✅ Concluído</span></div>
             <a href="https://demon-slayer-intensivo.github.io/demon-slayer-site/" target="_blank" class="buy-btn" style="text-decoration:none; text-align:center;">Ver Site</a>
           </div>
         </div>
@@ -234,14 +217,14 @@
     </div>
   </section>
 
-  <!-- Footer -->
+  <!-- FOOTER -->
   <footer class="footer">
     <div class="footer-logo">KILLER STORE</div>
     <p class="footer-text">Sites & Bots • Tecnologia de ponta para sua comunidade</p>
     <a href="https://discord.gg/JJFfvUVMg" target="_blank" class="btn-primary">💬 Entrar no Discord</a>
   </footer>
 
-  <!-- Cart Modal -->
+  <!-- MODAL DO CARRINHO -->
   <div class="modal-overlay" id="cartModal">
     <div class="modal">
       <div class="modal-header">
@@ -254,15 +237,23 @@
     </div>
   </div>
 
-  <!-- SCRIPT DO CARRINHO E DISCORD -->
+  <!-- SCRIPT DO SEU SITE (starfield etc) -->
+  <script src="script.js"></script>
+
+  <!-- SCRIPT DO CARRINHO + REVELAÇÃO -->
   <script>
+    // ==== Revelação ao rolar (garante que os cards apareçam) ====
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+    }, { threshold: 0.1 });
+    document.querySelectorAll('.fade-in, .product-card, .section-header').forEach(el => observer.observe(el));
+
+    // ==== Carrinho ====
     let cart = [];
 
     function addToCart(name, price) {
       cart.push({ name, price });
       updateCartUI();
-      
-      // Feedback visual rápido
       const btn = event.target;
       const originalText = btn.innerText;
       btn.innerText = "✓ Adicionado!";
@@ -275,73 +266,45 @@
       }, 1000);
     }
 
-    function removeFromCart(index) {
-      cart.splice(index, 1);
-      updateCartUI();
-    }
+    function removeFromCart(index) { cart.splice(index, 1); updateCartUI(); }
 
     function updateCartUI() {
       document.getElementById('cartCount').innerText = cart.length;
       const cartBody = document.getElementById('cartBody');
-      
       if (cart.length === 0) {
         cartBody.innerHTML = '<p style="text-align:center; color:#888;">Seu carrinho está vazio.</p>';
         return;
       }
-
       let total = 0;
       let html = '<ul style="list-style:none; padding:0; margin:0;">';
       cart.forEach((item, index) => {
         total += item.price;
-        html += `
-          <li class="cart-item">
-            <span>${item.name}</span>
-            <div style="display:flex; align-items:center;">
-              <span style="color:#00f0ff; font-weight:bold;">R$ ${item.price.toFixed(2).replace('.', ',')}</span>
-              <button class="remove-btn" onclick="removeFromCart(${index})">X</button>
-            </div>
-          </li>`;
+        html += `<li class="cart-item"><span>${item.name}</span><div style="display:flex; align-items:center;"><span style="color:#00f0ff; font-weight:bold;">R$ ${item.price.toFixed(2).replace('.', ',')}</span><button class="remove-btn" onclick="removeFromCart(${index})">X</button></div></li>`;
       });
       html += '</ul>';
       html += `<div class="cart-total">Total: R$ ${total.toFixed(2).replace('.', ',')}</div>`;
-      html += `<button onclick="checkout()" class="btn-primary" style="width:100%; margin-top:20px; padding:12px; font-size:16px;">Finalizar Compra no Discord</button>`;
-      
+      html += `<button onclick="checkout()" class="btn-primary" style="width:100%; margin-top:20px; padding:12px; font-size:16px; cursor:pointer; border:none;">Finalizar Compra no Discord</button>`;
       cartBody.innerHTML = html;
     }
 
     function checkout() {
       if (cart.length === 0) return;
-      
-      // Gera ID único da compra (Ex: KLL-A7X9B2)
       const purchaseId = 'KLL-' + Math.random().toString(36).substr(2, 6).toUpperCase();
       let total = cart.reduce((sum, item) => sum + item.price, 0);
       let itemsList = cart.map(item => `▪️ ${item.name} - R$ ${item.price.toFixed(2).replace('.', ',')}`).join('\n');
-      
-      // Formata a mensagem para o Discord
       const message = `🛒 **NOVA COMPRA - KILLER STORE**\n🆔 **ID da Compra:** \`${purchaseId}\`\n\n📦 **Itens do Pedido:**\n${itemsList}\n\n💰 **Valor Total:** R$ ${total.toFixed(2).replace('.', ',')}\n\n*Aguardo as instruções de pagamento!*`;
-      
-      // Copia para a área de transferência e abre o Discord
       navigator.clipboard.writeText(message).then(() => {
-        alert(`✅ Pedido gerado com sucesso!\n\nID da Compra: ${purchaseId}\n\nA mensagem do seu pedido foi COPIADA automaticamente.\nAo abrir o Discord, apenas cole (Ctrl+V) no chat de suporte!`);
+        alert(`✅ Pedido gerado!\n\nID: ${purchaseId}\n\nMensagem COPIADA. Cole (Ctrl+V) no Discord!`);
         window.open('https://discord.gg/JJFfvUVMg', '_blank');
-      }).catch(err => {
-        alert(`ID da Compra: ${purchaseId}\n\nNão foi possível copiar automaticamente. Abra o Discord e solicite seu pedido manualmente.`);
+      }).catch(() => {
+        alert(`ID da Compra: ${purchaseId}\n\nCopie manualmente: ${message}`);
         window.open('https://discord.gg/JJFfvUVMg', '_blank');
       });
     }
 
-    function openCart() { 
-      document.getElementById('cartModal').style.display = 'flex'; 
-    }
-    
-    function closeCart() { 
-      document.getElementById('cartModal').style.display = 'none'; 
-    }
-
-    // Fechar modal ao clicar fora
-    document.getElementById('cartModal').addEventListener('click', function(e) {
-      if (e.target === this) closeCart();
-    });
+    function openCart() { document.getElementById('cartModal').style.display = 'flex'; }
+    function closeCart() { document.getElementById('cartModal').style.display = 'none'; }
+    document.getElementById('cartModal').addEventListener('click', function(e) { if (e.target === this) closeCart(); });
   </script>
 </body>
 </html>
