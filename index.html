@@ -1,5 +1,4 @@
-
-html_content = '''<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="pt-BR">
 <head>
   <meta charset="UTF-8">
@@ -7,6 +6,17 @@ html_content = '''<!DOCTYPE html>
   <title>Killer Store | Sites & Bots Profissionais</title>
   <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800;900&family=Rajdhani:wght@300;400;500;600;700&family=Share+Tech+Mono&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
+  <style>
+    /* Estilos adicionais para o carrinho funcionar visualmente */
+    .modal-overlay { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.8); z-index: 1000; justify-content: center; align-items: center; }
+    .modal { background: #0a0a12; border: 1px solid #00f0ff; border-radius: 12px; padding: 24px; width: 90%; max-width: 500px; box-shadow: 0 0 30px rgba(0, 240, 255, 0.2); }
+    .modal-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; border-bottom: 1px solid #333; padding-bottom: 10px; }
+    .modal-close { background: none; border: none; color: #ff006e; font-size: 24px; cursor: pointer; }
+    .cart-item { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; padding-bottom: 12px; border-bottom: 1px solid #222; }
+    .remove-btn { background: #ff006e; color: white; border: none; border-radius: 4px; padding: 4px 8px; cursor: pointer; font-size: 12px; margin-left: 10px; }
+    .cart-total { font-size: 1.2em; font-weight: bold; text-align: right; margin-top: 20px; color: #00ff88; }
+    .buy-btn { cursor: pointer; border: none; font-family: 'Orbitron', sans-serif; }
+  </style>
 </head>
 <body>
 
@@ -27,452 +37,157 @@ html_content = '''<!DOCTYPE html>
             </linearGradient>
             <filter id="logoGlow">
               <feGaussianBlur stdDeviation="3" result="blur"/>
-              <feMerge>
-                <feMergeNode in="blur"/>
-                <feMergeNode in="SourceGraphic"/>
-              </feMerge>
+              <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
             </filter>
           </defs>
           <polygon points="50,5 90,25 90,75 50,95 10,75 10,25" fill="none" stroke="url(#logoGrad)" stroke-width="2" filter="url(#logoGlow)">
             <animateTransform attributeName="transform" type="rotate" from="0 50 50" to="360 50 50" dur="20s" repeatCount="indefinite"/>
           </polygon>
-          <polygon points="50,20 75,32 75,68 50,80 25,68 25,32" fill="rgba(0, 240, 255, 0.1)" stroke="url(#logoGrad)" stroke-width="1.5" filter="url(#logoGlow)">
-            <animateTransform attributeName="transform" type="rotate" from="360 50 50" to="0 50 50" dur="15s" repeatCount="indefinite"/>
-          </polygon>
           <text x="50" y="58" text-anchor="middle" fill="url(#logoGrad)" font-size="32" font-weight="900" font-family="Orbitron" filter="url(#logoGlow)">K</text>
-          <circle cx="50" cy="5" r="3" fill="#00f0ff" filter="url(#logoGlow)">
-            <animateTransform attributeName="transform" type="rotate" from="0 50 50" to="360 50 50" dur="8s" repeatCount="indefinite"/>
-          </circle>
-          <circle cx="90" cy="25" r="2" fill="#b537f2" filter="url(#logoGlow)">
-            <animateTransform attributeName="transform" type="rotate" from="0 50 50" to="360 50 50" dur="12s" repeatCount="indefinite"/>
-          </circle>
         </svg>
       </div>
       <span class="logo-text">KILLER STORE</span>
     </a>
 
     <ul class="nav-links">
-      <li><a href="#home">
-        <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-          <path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/>
-          <polyline points="9 22 9 12 15 12 15 22"/>
-        </svg>
-        Início
-      </a></li>
-      <li><a href="#servicos">
-        <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-          <path d="M21 16V8a2 2 0 00-1-1.73l-7-4a2 2 0 00-2 0l-7 4A2 2 0 003 8v8a2 2 0 001 1.73l7 4a2 2 0 002 0l7-4A2 2 0 0021 16z"/>
-          <polyline points="3.27 6.96 12 12.01 20.73 6.96"/>
-          <line x1="12" y1="22.08" x2="12" y2="12"/>
-        </svg>
-        Serviços
-      </a></li>
-      <li><a href="#portfolio">
-        <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-          <rect x="3" y="3" width="7" height="7"/>
-          <rect x="14" y="3" width="7" height="7"/>
-          <rect x="14" y="14" width="7" height="7"/>
-          <rect x="3" y="14" width="7" height="7"/>
-        </svg>
-        Portfólio
-      </a></li>
+      <li><a href="#home">Início</a></li>
+      <li><a href="#servicos">Serviços</a></li>
+      <li><a href="#portfolio">Portfólio</a></li>
     </ul>
 
     <div class="nav-actions">
       <button class="cart-btn" onclick="openCart()">
-        <svg class="cart-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-          <circle cx="9" cy="21" r="1"/>
-          <circle cx="20" cy="21" r="1"/>
-          <path d="M1 1h4l2.68 13.39a2 2 0 002 1.61h9.72a2 2 0 002-1.61L23 6H6"/>
-        </svg>
-        Carrinho <span class="cart-count" id="cartCount">0</span>
+        🛒 Carrinho <span class="cart-count" id="cartCount">0</span>
       </button>
-      <a href="https://discord.gg/JJFfvUVMg" target="_blank" class="discord-btn">
-        <svg class="discord-icon" viewBox="0 0 24 24" fill="currentColor">
-          <path d="M20.317 4.37a19.791 19.791 0 00-4.885-1.515.074.074 0 00-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 00-5.487 0 12.64 12.64 0 00-.617-1.25.077.077 0 00-.079-.037A19.736 19.736 0 003.677 4.37a.07.07 0 00-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 00.031.057 19.9 19.9 0 005.993 3.03.078.078 0 00.084-.028c.462-.63.874-1.295 1.226-1.994a.076.076 0 00-.041-.106 13.107 13.107 0 01-1.872-.892.077.077 0 01-.008-.128 10.2 10.2 0 00.372-.292.074.074 0 01.077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 01.078.01c.12.098.246.198.373.292a.077.077 0 01-.006.127 12.299 12.299 0 01-1.873.892.077.077 0 00-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 00.084.028 19.839 19.839 0 006.002-3.03.077.077 0 00.032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 00-.031-.03zM8.02 15.33c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.956-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.956 2.418-2.157 2.418zm7.975 0c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.946 2.418-2.157 2.418z"/>
-        </svg>
-        Discord
-      </a>
+      <a href="https://discord.gg/JJFfvUVMg" target="_blank" class="discord-btn">Discord</a>
     </div>
   </nav>
 
   <!-- Hero Section -->
   <section class="hero" id="home">
     <div class="hero-content">
-      <div class="hero-badge">
-        <span class="badge-dot"></span>
-        <span>Sistema Online • Atendimento 24/7</span>
-      </div>
+      <div class="hero-badge"><span class="badge-dot"></span><span>Sistema Online • Atendimento 24/7</span></div>
       <h1>TECNOLOGIA FEITA PARA<br><span class="gradient-text">ELEVAR SUA COMUNIDADE</span></h1>
-      <p>Bots, sites e sistemas desenvolvidos para a identidade do seu projeto. Encontre a solução ideal para seu servidor.</p>
+      <p>Bots, sites e sistemas desenvolvidos para a identidade do seu projeto.</p>
       <div class="hero-buttons">
-        <a href="#servicos" class="btn-primary">Ver Serviços →</a>
+        <a href="#servicos" class="btn-primary">Ver Planos e Preços →</a>
         <a href="https://discord.gg/JJFfvUVMg" target="_blank" class="btn-secondary">Fale no Discord</a>
-      </div>
-      <div class="stats">
-        <div class="stat-item">
-          <div class="stat-number">2+</div>
-          <div class="stat-label">Clientes</div>
-        </div>
-        <div class="stat-item">
-          <div class="stat-number">4+</div>
-          <div class="stat-label">Projetos Entregues</div>
-        </div>
-        <div class="stat-item">
-          <div class="stat-number">100%</div>
-          <div class="stat-label">Dedicação</div>
-        </div>
       </div>
     </div>
   </section>
 
-  <!-- Services Section - PRODUTOS/SERVIÇOS QUE VOCÊ VENDE -->
+  <!-- Services Section (PRODUTOS À VENDA COM PREÇO E CARRINHO) -->
   <section class="section" id="servicos">
     <div class="section-header fade-in">
-      <div class="section-label">O Que Oferecemos</div>
-      <h2 class="section-title">Nossos SERVIÇOS</h2>
-      <p class="section-subtitle">Desenvolvemos soluções personalizadas para sua comunidade.</p>
+      <div class="section-label">Loja</div>
+      <h2 class="section-title">NOSSOS PLANOS</h2>
+      <p class="section-subtitle">Escolha o ideal para o seu projeto e adicione ao carrinho.</p>
     </div>
 
     <div class="products-grid">
-
-      <!-- Serviço 1: Desenvolvimento de Bots Discord -->
+      <!-- Plano 1 -->
       <div class="product-card fade-in">
-        <div class="card-grid"></div>
-        <div class="mouse-glow"></div>
-        <div class="scanner-line"></div>
-        <div class="corner tl"></div>
-        <div class="corner tr"></div>
-        <div class="corner bl"></div>
-        <div class="corner br"></div>
         <div class="product-image">
           <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
-            <defs>
-              <linearGradient id="svc1" x1="0%" y1="0%" x2="100%" y2="100%">
-                <stop offset="0%" style="stop-color:#00f0ff;stop-opacity:1"/>
-                <stop offset="100%" style="stop-color:#0080ff;stop-opacity:1"/>
-              </linearGradient>
-              <filter id="glowSvc1">
-                <feGaussianBlur stdDeviation="3" result="blur"/>
-                <feMerge>
-                  <feMergeNode in="blur"/>
-                  <feMergeNode in="SourceGraphic"/>
-                </feMerge>
-              </filter>
-            </defs>
-            <rect x="50" y="60" width="100" height="80" rx="10" fill="none" stroke="url(#svc1)" stroke-width="3" filter="url(#glowSvc1)"/>
-            <circle cx="80" cy="90" r="8" fill="#00f0ff" opacity="0.8" filter="url(#glowSvc1)"/>
-            <circle cx="120" cy="90" r="8" fill="#00f0ff" opacity="0.8" filter="url(#glowSvc1)"/>
-            <path d="M 70 115 Q 100 125 130 115" stroke="#00f0ff" stroke-width="3" fill="none" stroke-linecap="round" filter="url(#glowSvc1)"/>
-            <circle cx="40" cy="70" r="2" fill="#00f0ff" filter="url(#glowSvc1)">
-              <animate attributeName="opacity" values="0;1;0" dur="2s" repeatCount="indefinite"/>
-            </circle>
-            <circle cx="160" cy="130" r="2" fill="#b537f2" filter="url(#glowSvc1)">
-              <animate attributeName="opacity" values="0;1;0" dur="2.5s" repeatCount="indefinite"/>
-            </circle>
+            <rect x="50" y="60" width="100" height="80" rx="10" fill="none" stroke="#00f0ff" stroke-width="3"/>
+            <circle cx="80" cy="90" r="8" fill="#00f0ff"/><circle cx="120" cy="90" r="8" fill="#00f0ff"/>
+            <path d="M 70 115 Q 100 125 130 115" stroke="#00f0ff" stroke-width="3" fill="none"/>
           </svg>
         </div>
         <div class="product-body">
-          <span class="product-tag">🤖 Bot Personalizado</span>
-          <h3>DESENVOLVIMENTO DE BOTS</h3>
-          <p class="description">Criamos bots Discord sob medida para sua comunidade com funcionalidades exclusivas.</p>
-          <ul class="product-features">
-            <li><span class="feature-check">✓</span> Sistema de tickets</li>
-            <li><span class="feature-check">✓</span> Loja integrada</li>
-            <li><span class="feature-check">✓</span> Moderação automática</li>
-            <li><span class="feature-check">✓</span> Painel administrativo</li>
-          </ul>
+          <span class="product-tag">🤖 Bot Básico</span>
+          <h3>BOT DISCORD ESSENCIAL</h3>
+          <p class="description">Moderação, boas-vindas e sistema de tickets simples.</p>
           <div class="product-footer">
             <div class="product-price">
-              <span class="price-current">Sob consulta</span>
+              <span class="price-current">R$ 49,90</span>
             </div>
-            <a href="https://discord.gg/JJFfvUVMg" target="_blank" class="buy-btn">Solicitar Orçamento</a>
+            <button class="buy-btn" onclick="addToCart('Bot Discord Essencial', 49.90)">Adicionar ao Carrinho</button>
           </div>
         </div>
       </div>
 
-      <!-- Serviço 2: Desenvolvimento de Sites -->
+      <!-- Plano 2 -->
       <div class="product-card featured fade-in">
-        <div class="card-grid"></div>
-        <div class="mouse-glow"></div>
-        <div class="scanner-line"></div>
-        <div class="corner tl"></div>
-        <div class="corner tr"></div>
-        <div class="corner bl"></div>
-        <div class="corner br"></div>
         <div class="product-image">
           <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
-            <defs>
-              <linearGradient id="svc2" x1="0%" y1="0%" x2="100%" y2="100%">
-                <stop offset="0%" style="stop-color:#ff006e;stop-opacity:1"/>
-                <stop offset="100%" style="stop-color:#b537f2;stop-opacity:1"/>
-              </linearGradient>
-              <filter id="glowSvc2">
-                <feGaussianBlur stdDeviation="3" result="blur"/>
-                <feMerge>
-                  <feMergeNode in="blur"/>
-                  <feMergeNode in="SourceGraphic"/>
-                </feMerge>
-              </filter>
-            </defs>
-            <rect x="40" y="50" width="120" height="90" rx="8" fill="none" stroke="url(#svc2)" stroke-width="3" filter="url(#glowSvc2)"/>
+            <rect x="40" y="50" width="120" height="90" rx="8" fill="none" stroke="#ff006e" stroke-width="3"/>
             <rect x="48" y="58" width="104" height="15" rx="3" fill="rgba(255, 0, 110, 0.2)"/>
-            <circle cx="58" cy="65" r="3" fill="#ff006e"/>
-            <circle cx="68" cy="65" r="3" fill="#b537f2"/>
-            <circle cx="78" cy="65" r="3" fill="#00f0ff"/>
-            <rect x="50" y="80" width="45" height="50" rx="3" fill="rgba(255, 0, 110, 0.1)"/>
-            <rect x="100" y="80" width="45" height="22" rx="3" fill="rgba(181, 55, 242, 0.1)"/>
-            <rect x="100" y="108" width="45" height="22" rx="3" fill="rgba(181, 55, 242, 0.1)"/>
-            <circle cx="30" cy="90" r="2" fill="#ff006e" filter="url(#glowSvc2)">
-              <animate attributeName="opacity" values="0;1;0" dur="2s" repeatCount="indefinite"/>
-            </circle>
-            <circle cx="170" cy="110" r="2" fill="#b537f2" filter="url(#glowSvc2)">
-              <animate attributeName="opacity" values="0;1;0" dur="2.5s" repeatCount="indefinite"/>
-            </circle>
+            <circle cx="58" cy="65" r="3" fill="#ff006e"/><circle cx="68" cy="65" r="3" fill="#b537f2"/><circle cx="78" cy="65" r="3" fill="#00f0ff"/>
           </svg>
         </div>
         <div class="product-body">
-          <span class="product-tag site">🌐 Website Profissional</span>
-          <h3>DESENVOLVIMENTO DE SITES</h3>
-          <p class="description">Sites modernos, responsivos e otimizados para apresentar seu projeto ao mundo.</p>
-          <ul class="product-features">
-            <li><span class="feature-check">✓</span> Design exclusivo</li>
-            <li><span class="feature-check">✓</span> 100% responsivo</li>
-            <li><span class="feature-check">✓</span> Animações modernas</li>
-            <li><span class="feature-check">✓</span> Hospedagem inclusa</li>
-          </ul>
+          <span class="product-tag site">🌐 Site Profissional</span>
+          <h3>WEBSITE COMPLETO</h3>
+          <p class="description">Site responsivo, com animações, domínio e hospedagem inclusa por 1 ano.</p>
           <div class="product-footer">
             <div class="product-price">
-              <span class="price-current">Sob consulta</span>
+              <span class="price-current">R$ 149,90</span>
             </div>
-            <a href="https://discord.gg/JJFfvUVMg" target="_blank" class="buy-btn">Solicitar Orçamento</a>
+            <button class="buy-btn" onclick="addToCart('Website Completo', 149.90)">Adicionar ao Carrinho</button>
           </div>
         </div>
       </div>
 
+      <!-- Plano 3 -->
+      <div class="product-card fade-in">
+        <div class="product-image">
+          <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="100" cy="100" r="70" fill="none" stroke="#00f0ff" stroke-width="1" opacity="0.3"/>
+            <rect x="60" y="70" width="80" height="55" rx="8" fill="none" stroke="#00f0ff" stroke-width="3"/>
+            <circle cx="135" cy="75" r="15" fill="#ff006e"/>
+            <text x="135" y="80" text-anchor="middle" fill="#fff" font-size="14" font-weight="bold" font-family="Orbitron">K</text>
+          </svg>
+        </div>
+        <div class="product-body">
+          <span class="product-tag popular">👑 Bot Premium</span>
+          <h3>BOT DISCORD AVANÇADO</h3>
+          <p class="description">Loja integrada, economia, painel web, cargos automáticos e suporte prioritário.</p>
+          <div class="product-footer">
+            <div class="product-price">
+              <span class="price-current">R$ 99,90</span>
+            </div>
+            <button class="buy-btn" onclick="addToCart('Bot Discord Avançado', 99.90)">Adicionar ao Carrinho</button>
+          </div>
+        </div>
+      </div>
     </div>
   </section>
 
-  <!-- Portfolio Section - TRABALHOS JÁ REALIZADOS -->
+  <!-- Portfolio Section (APENAS MOSTRAR, SEM CARRINHO) -->
   <section class="section" id="portfolio">
     <div class="section-header fade-in">
       <div class="section-label">Trabalhos Realizados</div>
       <h2 class="section-title">NOSSO PORTFÓLIO</h2>
-      <p class="section-subtitle">Confira alguns dos projetos que já desenvolvemos para nossos clientes.</p>
+      <p class="section-subtitle">Confira alguns dos projetos que já desenvolvemos.</p>
     </div>
 
     <div class="products-grid">
-
-      <!-- Projeto 1: BOT MARKETADA (FACÇÃO PESTE) -->
+      <!-- Projeto 1 -->
       <div class="product-card fade-in">
-        <div class="card-grid"></div>
-        <div class="mouse-glow"></div>
-        <div class="scanner-line"></div>
-        <div class="corner tl"></div>
-        <div class="corner tr"></div>
-        <div class="corner bl"></div>
-        <div class="corner br"></div>
-        <div class="product-image">
-          <img src="marketada.gif" alt="Bot Marketada - Facção Peste" style="width:100%;height:100%;object-fit:cover;transition:transform 0.5s ease;">
-        </div>
         <div class="product-body">
           <span class="product-tag popular">⚔️ Projeto Entregue</span>
           <h3>BOT MARKETADA</h3>
-          <p class="description">Bot desenvolvido para a facção Peste com sistema completo de gestão, guerras e organização.</p>
-          <ul class="product-features">
-            <li><span class="feature-check">✓</span> Sistema de guerras</li>
-            <li><span class="feature-check">✓</span> Gestão de membros</li>
-            <li><span class="feature-check">✓</span> Identidade Facção Peste</li>
-            <li><span class="feature-check">✓</span> Rankings e estatísticas</li>
-          </ul>
+          <p class="description">Bot desenvolvido para a facção Peste com sistema completo de gestão e guerras.</p>
           <div class="product-footer">
-            <div class="product-price">
-              <span class="price-current" style="color: #00ff88;">✅ Concluído</span>
-            </div>
-            <a href="https://discord.gg/be2AUzja" target="_blank" class="buy-btn">Ver Projeto</a>
+            <div class="product-price"><span class="price-current" style="color: #00ff88;">✅ Concluído</span></div>
+            <a href="https://discord.gg/be2AUzja" target="_blank" class="buy-btn" style="text-decoration:none; text-align:center;">Ver Projeto</a>
           </div>
         </div>
       </div>
 
-      <!-- Projeto 2: BOT KILLER STORE -->
+      <!-- Projeto 2 -->
       <div class="product-card fade-in">
-        <div class="card-grid"></div>
-        <div class="mouse-glow"></div>
-        <div class="scanner-line"></div>
-        <div class="corner tl"></div>
-        <div class="corner tr"></div>
-        <div class="corner bl"></div>
-        <div class="corner br"></div>
-        <div class="product-image">
-          <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
-            <defs>
-              <linearGradient id="ks1" x1="0%" y1="0%" x2="100%" y2="100%">
-                <stop offset="0%" style="stop-color:#00f0ff;stop-opacity:1"/>
-                <stop offset="100%" style="stop-color:#0080ff;stop-opacity:1"/>
-              </linearGradient>
-              <filter id="glow1">
-                <feGaussianBlur stdDeviation="3" result="blur"/>
-                <feMerge>
-                  <feMergeNode in="blur"/>
-                  <feMergeNode in="SourceGraphic"/>
-                </feMerge>
-              </filter>
-            </defs>
-            <circle cx="100" cy="100" r="70" fill="none" stroke="url(#ks1)" stroke-width="1" opacity="0.3" filter="url(#glow1)">
-              <animate attributeName="r" values="65;75;65" dur="3s" repeatCount="indefinite"/>
-            </circle>
-            <circle cx="100" cy="100" r="55" fill="none" stroke="#00f0ff" stroke-width="1" opacity="0.5" stroke-dasharray="4 4">
-              <animateTransform attributeName="transform" type="rotate" from="0 100 100" to="360 100 100" dur="10s" repeatCount="indefinite"/>
-            </circle>
-            <rect x="60" y="70" width="80" height="55" rx="8" fill="none" stroke="url(#ks1)" stroke-width="3" filter="url(#glow1)"/>
-            <path d="M 70 95 L 130 95 M 70 110 L 110 110" stroke="#00f0ff" stroke-width="2" stroke-linecap="round" opacity="0.8"/>
-            <circle cx="135" cy="75" r="15" fill="#ff006e" filter="url(#glow1)">
-              <animate attributeName="r" values="13;17;13" dur="2s" repeatCount="indefinite"/>
-            </circle>
-            <text x="135" y="80" text-anchor="middle" fill="#fff" font-size="14" font-weight="bold" font-family="Orbitron">K</text>
-            <circle cx="40" cy="60" r="2" fill="#00f0ff" filter="url(#glow1)">
-              <animate attributeName="opacity" values="0;1;0" dur="2s" repeatCount="indefinite"/>
-            </circle>
-            <circle cx="160" cy="140" r="2" fill="#b537f2" filter="url(#glow1)">
-              <animate attributeName="opacity" values="0;1;0" dur="2.5s" repeatCount="indefinite"/>
-            </circle>
-          </svg>
-        </div>
         <div class="product-body">
           <span class="product-tag">🤖 Projeto Entregue</span>
           <h3>BOT KILLER STORE</h3>
-          <p class="description">Bot oficial da Killer Store com loja integrada, sistema de tickets e painel administrativo.</p>
-          <ul class="product-features">
-            <li><span class="feature-check">✓</span> Loja integrada</li>
-            <li><span class="feature-check">✓</span> Sistema de tickets</li>
-            <li><span class="feature-check">✓</span> Painel admin</li>
-            <li><span class="feature-check">✓</span> Suporte 24/7</li>
-          </ul>
+          <p class="description">Bot oficial da Killer Store com loja integrada e sistema de tickets.</p>
           <div class="product-footer">
-            <div class="product-price">
-              <span class="price-current" style="color: #00ff88;">✅ Concluído</span>
-            </div>
-            <a href="https://discord.gg/JJFfvUVMg" target="_blank" class="buy-btn">Ver Projeto</a>
+            <div class="product-price"><span class="price-current" style="color: #00ff88;">✅ Concluído</span></div>
+            <a href="https://discord.gg/JJFfvUVMg" target="_blank" class="buy-btn" style="text-decoration:none; text-align:center;">Ver Projeto</a>
           </div>
         </div>
       </div>
-
-      <!-- Projeto 3: SITE DEMON SLAYER -->
-      <div class="product-card fade-in">
-        <div class="card-grid"></div>
-        <div class="mouse-glow"></div>
-        <div class="scanner-line"></div>
-        <div class="corner tl"></div>
-        <div class="corner tr"></div>
-        <div class="corner bl"></div>
-        <div class="corner br"></div>
-        <div class="product-image">
-          <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
-            <defs>
-              <linearGradient id="ds1" x1="0%" y1="0%" x2="100%" y2="100%">
-                <stop offset="0%" style="stop-color:#ff006e;stop-opacity:1"/>
-                <stop offset="100%" style="stop-color:#b537f2;stop-opacity:1"/>
-              </linearGradient>
-              <filter id="glow2">
-                <feGaussianBlur stdDeviation="3" result="blur"/>
-                <feMerge>
-                  <feMergeNode in="blur"/>
-                  <feMergeNode in="SourceGraphic"/>
-                </feMerge>
-              </filter>
-            </defs>
-            <path d="M 100 40 L 140 70 L 140 110 Q 140 140 100 160 Q 60 140 60 110 L 60 70 Z" fill="none" stroke="url(#ds1)" stroke-width="3" filter="url(#glow2)"/>
-            <line x1="70" y1="70" x2="130" y2="130" stroke="#ff006e" stroke-width="3" stroke-linecap="round" filter="url(#glow2)"/>
-            <line x1="130" y1="70" x2="70" y2="130" stroke="#ff006e" stroke-width="3" stroke-linecap="round" filter="url(#glow2)"/>
-            <circle cx="100" cy="100" r="50" fill="none" stroke="#b537f2" stroke-width="1" stroke-dasharray="8 4" opacity="0.5">
-              <animateTransform attributeName="transform" type="rotate" from="360 100 100" to="0 100 100" dur="15s" repeatCount="indefinite"/>
-            </circle>
-            <circle cx="50" cy="100" r="2" fill="#ff006e" filter="url(#glow2)">
-              <animate attributeName="opacity" values="0;1;0" dur="2s" repeatCount="indefinite"/>
-            </circle>
-            <circle cx="150" cy="100" r="2" fill="#b537f2" filter="url(#glow2)">
-              <animate attributeName="opacity" values="0;1;0" dur="2.5s" repeatCount="indefinite"/>
-            </circle>
-          </svg>
-        </div>
-        <div class="product-body">
-          <span class="product-tag site">🌐 Projeto Entregue</span>
-          <h3>SITE DEMON SLAYER</h3>
-          <p class="description">Site oficial do projeto Demon Slayer com visual temático, responsivo e animações suaves.</p>
-          <ul class="product-features">
-            <li><span class="feature-check">✓</span> Design temático</li>
-            <li><span class="feature-check">✓</span> 100% responsivo</li>
-            <li><span class="feature-check">✓</span> Animações suaves</li>
-            <li><span class="feature-check">✓</span> Hospedagem inclusa</li>
-          </ul>
-          <div class="product-footer">
-            <div class="product-price">
-              <span class="price-current" style="color: #00ff88;">✅ Concluído</span>
-            </div>
-            <a href="https://killerxzz.github.io/xtreino-demon-slayer-oficial/" target="_blank" class="buy-btn">Ver Site</a>
-          </div>
-        </div>
-      </div>
-
-      <!-- Projeto 4: SITE DEMON SLAYER INTENSIVO -->
-      <div class="product-card fade-in">
-        <div class="card-grid"></div>
-        <div class="mouse-glow"></div>
-        <div class="scanner-line"></div>
-        <div class="corner tl"></div>
-        <div class="corner tr"></div>
-        <div class="corner bl"></div>
-        <div class="corner br"></div>
-        <div class="product-image">
-          <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
-            <defs>
-              <linearGradient id="dsi1" x1="0%" y1="0%" x2="100%" y2="100%">
-                <stop offset="0%" style="stop-color:#00ff88;stop-opacity:1"/>
-                <stop offset="100%" style="stop-color:#00f0ff;stop-opacity:1"/>
-              </linearGradient>
-              <filter id="glow3">
-                <feGaussianBlur stdDeviation="3" result="blur"/>
-                <feMerge>
-                  <feMergeNode in="blur"/>
-                  <feMergeNode in="SourceGraphic"/>
-                </feMerge>
-              </filter>
-            </defs>
-            <rect x="50" y="60" width="100" height="70" rx="4" fill="none" stroke="url(#dsi1)" stroke-width="3" filter="url(#glow3)"/>
-            <rect x="58" y="68" width="84" height="54" rx="2" fill="rgba(0, 255, 136, 0.08)"/>
-            <rect x="65" y="75" width="40" height="4" rx="2" fill="#00ff88" opacity="0.8"/>
-            <rect x="65" y="83" width="60" height="3" rx="1.5" fill="#00f0ff" opacity="0.6"/>
-            <rect x="65" y="90" width="50" height="3" rx="1.5" fill="#00f0ff" opacity="0.6"/>
-            <rect x="65" y="100" width="30" height="12" rx="2" fill="#00ff88" opacity="0.8"/>
-            <line x1="100" y1="130" x2="100" y2="145" stroke="#00ff88" stroke-width="3"/>
-            <line x1="80" y1="145" x2="120" y2="145" stroke="#00ff88" stroke-width="3" stroke-linecap="round"/>
-            <circle cx="40" cy="80" r="2" fill="#00ff88" filter="url(#glow3)">
-              <animate attributeName="opacity" values="0;1;0" dur="2s" repeatCount="indefinite"/>
-            </circle>
-            <circle cx="160" cy="120" r="2" fill="#00f0ff" filter="url(#glow3)">
-              <animate attributeName="opacity" values="0;1;0" dur="2.5s" repeatCount="indefinite"/>
-            </circle>
-          </svg>
-        </div>
-        <div class="product-body">
-          <span class="product-tag site">🌐 Projeto Entregue</span>
-          <h3>SITE DEMON SLAYER INTENSIVO</h3>
-          <p class="description">Versão premium do site Demon Slayer com múltiplas páginas, conteúdo intensivo e recursos avançados.</p>
-          <ul class="product-features">
-            <li><span class="feature-check">✓</span> Múltiplas páginas</li>
-            <li><span class="feature-check">✓</span> Conteúdo intensivo</li>
-            <li><span class="feature-check">✓</span> Visual aprimorado</li>
-            <li><span class="feature-check">✓</span> 100% responsivo</li>
-          </ul>
-          <div class="product-footer">
-            <div class="product-price">
-              <span class="price-current" style="color: #00ff88;">✅ Concluído</span>
-            </div>
-            <a href="https://demon-slayer-intensivo.github.io/demon-slayer-site/" target="_blank" class="buy-btn">Ver Site</a>
-          </div>
-        </div>
-      </div>
-
     </div>
   </section>
 
@@ -481,7 +196,6 @@ html_content = '''<!DOCTYPE html>
     <div class="footer-logo">KILLER STORE</div>
     <p class="footer-text">Sites & Bots • Tecnologia de ponta para sua comunidade</p>
     <a href="https://discord.gg/JJFfvUVMg" target="_blank" class="btn-primary">💬 Entrar no Discord</a>
-    <p class="footer-note">KILLER STORE • SITES & BOTS • Todos os serviços sob consulta.</p>
   </footer>
 
   <!-- Cart Modal -->
@@ -491,56 +205,99 @@ html_content = '''<!DOCTYPE html>
         <h3>🛒 SEU CARRINHO</h3>
         <button class="modal-close" onclick="closeCart()">✕</button>
       </div>
-      <div class="modal-body" id="cartBody"></div>
+      <div class="modal-body" id="cartBody">
+        <p>Seu carrinho está vazio.</p>
+      </div>
     </div>
   </div>
 
-  <script src="script.js"></script>
+  <!-- SCRIPT DO CARRINHO E DISCORD -->
+  <script>
+    let cart = [];
+
+    function addToCart(name, price) {
+      cart.push({ name, price });
+      updateCartUI();
+      // Feedback visual rápido
+      const btn = event.target;
+      const originalText = btn.innerText;
+      btn.innerText = "✓ Adicionado!";
+      btn.style.background = "#00ff88";
+      btn.style.color = "#000";
+      setTimeout(() => {
+        btn.innerText = originalText;
+        btn.style.background = "";
+        btn.style.color = "";
+      }, 1000);
+    }
+
+    function removeFromCart(index) {
+      cart.splice(index, 1);
+      updateCartUI();
+    }
+
+    function updateCartUI() {
+      document.getElementById('cartCount').innerText = cart.length;
+      const cartBody = document.getElementById('cartBody');
+      
+      if (cart.length === 0) {
+        cartBody.innerHTML = '<p style="text-align:center; color:#888;">Seu carrinho está vazio.</p>';
+        return;
+      }
+
+      let total = 0;
+      let html = '<ul style="list-style:none; padding:0; margin:0;">';
+      cart.forEach((item, index) => {
+        total += item.price;
+        html += `
+          <li class="cart-item">
+            <span>${item.name}</span>
+            <div style="display:flex; align-items:center;">
+              <span style="color:#00f0ff; font-weight:bold;">R$ ${item.price.toFixed(2).replace('.', ',')}</span>
+              <button class="remove-btn" onclick="removeFromCart(${index})">X</button>
+            </div>
+          </li>`;
+      });
+      html += '</ul>';
+      html += `<div class="cart-total">Total: R$ ${total.toFixed(2).replace('.', ',')}</div>`;
+      html += `<button onclick="checkout()" class="btn-primary" style="width:100%; margin-top:20px; padding:12px; font-size:16px;">Finalizar Compra no Discord</button>`;
+      
+      cartBody.innerHTML = html;
+    }
+
+    function checkout() {
+      if (cart.length === 0) return;
+      
+      // Gera ID único da compra (Ex: KLL-A7X9B2)
+      const purchaseId = 'KLL-' + Math.random().toString(36).substr(2, 6).toUpperCase();
+      let total = cart.reduce((sum, item) => sum + item.price, 0);
+      let itemsList = cart.map(item => `▪️ ${item.name} - R$ ${item.price.toFixed(2).replace('.', ',')}`).join('\n');
+      
+      // Formata a mensagem para o Discord
+      const message = `🛒 **NOVA COMPRA - KILLER STORE**\n🆔 **ID da Compra:** \`${purchaseId}\`\n\n📦 **Itens do Pedido:**\n${itemsList}\n\n💰 **Valor Total:** R$ ${total.toFixed(2).replace('.', ',')}\n\n*Aguardo as instruções de pagamento!*`;
+      
+      // Copia para a área de transferência e abre o Discord
+      navigator.clipboard.writeText(message).then(() => {
+        alert(`✅ Pedido gerado com sucesso!\n\nID da Compra: ${purchaseId}\n\nA mensagem do seu pedido foi COPIADA automaticamente.\nAo abrir o Discord, apenas cole (Ctrl+V) no chat de suporte!`);
+        window.open('https://discord.gg/JJFfvUVMg', '_blank');
+      }).catch(err => {
+        alert(`ID da Compra: ${purchaseId}\n\nNão foi possível copiar automaticamente. Abra o Discord e solicite seu pedido manualmente.`);
+        window.open('https://discord.gg/JJFfvUVMg', '_blank');
+      });
+    }
+
+    function openCart() { 
+      document.getElementById('cartModal').style.display = 'flex'; 
+    }
+    
+    function closeCart() { 
+      document.getElementById('cartModal').style.display = 'none'; 
+    }
+
+    // Fechar modal ao clicar fora
+    document.getElementById('cartModal').addEventListener('click', function(e) {
+      if (e.target === this) closeCart();
+    });
+  </script>
 </body>
-</html>'''
-
-print("✅ Código HTML reestruturado com sucesso!")
-print("\n📋 Estrutura atualizada:")
-print("\n1️⃣ SEÇÃO SERVIÇOS (o que você vende):")
-print("   - Desenvolvimento de Bots Discord")
-print("   - Desenvolvimento de Sites")
-print("\n2️⃣ SEÇÃO PORTFÓLIO (trabalhos já realizados):")
-print("   - ✅ Bot Marketada (Facção Peste)")
-print("   - ✅ Bot Killer Store")
-print("   - ✅ Site Demon Slayer")
-print("   - ✅ Site Demon Slayer Intensivo")
-print("\n✨ Mudanças principais:")
-print("- Menu atualizado: Início | Serviços | Portfólio")
-print("- Produtos reais movidos para PORTFÓLIO")
-print("- Serviços genéricos na seção SERVIÇOS")
-print("- Status '✅ Concluído' nos projetos do portfólio")
-print("- Botões mudados para 'Ver Projeto' no portfólio")
-
-with open('index_final.html', 'w', encoding='utf-8') as f:
-    f.write(html_content)
-
-print("\n✅ Arquivo salvo como 'index_final.html'")
-
- # Result 
-✅ Código HTML reestruturado com sucesso!
-
-📋 Estrutura atualizada:
-
-1️⃣ SEÇÃO SERVIÇOS (o que você vende):
-   - Desenvolvimento de Bots Discord
-   - Desenvolvimento de Sites
-
-2️⃣ SEÇÃO PORTFÓLIO (trabalhos já realizados):
-   - ✅ Bot Marketada (Facção Peste)
-   - ✅ Bot Killer Store
-   - ✅ Site Demon Slayer
-   - ✅ Site Demon Slayer Intensivo
-
-✨ Mudanças principais:
-- Menu atualizado: Início | Serviços | Portfólio
-- Produtos reais movidos para PORTFÓLIO
-- Serviços genéricos na seção SERVIÇOS
-- Status '✅ Concluído' nos projetos do portfólio
-- Botões mudados para 'Ver Projeto' no portfólio
-
-✅ Arquivo salvo como 'index_final.html'
+</html>
