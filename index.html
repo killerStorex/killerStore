@@ -16,7 +16,6 @@
       overflow: hidden;
       background: transparent;
     }
-    /* grid finíssimo de fundo */
     .hero::before {
       content: '';
       position: absolute; inset: 0; z-index: 1;
@@ -27,14 +26,12 @@
       -webkit-mask-image: radial-gradient(ellipse at center, black 15%, transparent 72%);
               mask-image: radial-gradient(ellipse at center, black 15%, transparent 72%);
     }
-    /* glow central bem suave */
     .hero::after {
       content: '';
       position: absolute; inset: 0; z-index: 0;
       background: radial-gradient(circle at 50% 38%, rgba(0,240,255,0.07), transparent 60%);
     }
 
-    /* marcas de HUD nos cantos (discretas) */
     .hud { position: absolute; width: 26px; height: 26px; border: 1px solid rgba(0,240,255,0.25); z-index: 2; }
     .hud.tl { top: 130px; left: 40px;  border-right: none; border-bottom: none; }
     .hud.tr { top: 130px; right: 40px; border-left: none;  border-bottom: none; }
@@ -48,7 +45,6 @@
     }
     @keyframes heroIn { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
 
-    /* eyebrow monospace */
     .hero-eyebrow {
       font-family: 'Share Tech Mono', monospace;
       font-size: 12px; letter-spacing: 4px; text-transform: uppercase;
@@ -64,7 +60,6 @@
     .cursor { color: var(--green); animation: blink 1s step-end infinite; }
     @keyframes blink { 0%,50% { opacity: 1; } 51%,100% { opacity: 0; } }
 
-    /* título clean */
     .hero .hero-title {
       font-family: 'Orbitron', sans-serif;
       font-weight: 800;
@@ -85,7 +80,6 @@
       line-height: 1.7; font-weight: 400;
     }
 
-    /* botões clean */
     .hero-buttons { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; margin-bottom: 56px; }
     .btn-neon {
       background: var(--grad-cyan); color: #000;
@@ -105,19 +99,6 @@
     }
     .btn-ghost:hover { border-color: var(--cyan); background: rgba(0,240,255,0.06); transform: translateY(-3px); }
 
-    /* stats em linha com separadores finos */
-    .hero-stats { display: flex; justify-content: center; align-items: stretch; flex-wrap: wrap; }
-    .hstat { padding: 0 34px; border-left: 1px solid var(--border); }
-    .hstat:first-child { border-left: none; }
-    .hstat-num {
-      font-family: 'Orbitron', sans-serif; font-size: 30px; font-weight: 800; color: #fff;
-    }
-    .hstat-label {
-      font-family: 'Share Tech Mono', monospace; font-size: 11px;
-      letter-spacing: 2px; color: var(--text-muted); text-transform: uppercase; margin-top: 6px;
-    }
-
-    /* scroll hint */
     .scroll-hint {
       position: absolute; bottom: 26px; left: 50%; transform: translateX(-50%);
       z-index: 3; display: flex; flex-direction: column; align-items: center; gap: 8px;
@@ -133,7 +114,6 @@
 
     @media (max-width: 768px) {
       .hud { display: none; }
-      .hstat { padding: 0 18px; }
       .hero-buttons { flex-direction: column; }
       .btn-neon, .btn-ghost { width: 100%; text-align: center; }
     }
@@ -199,13 +179,6 @@
       <div class="hero-buttons">
         <a href="#servicos" class="btn-neon">Ver Planos</a>
         <a href="https://discord.gg/JJFfvUVMg" target="_blank" class="btn-ghost">Fale no Discord →</a>
-      </div>
-
-      <div class="hero-stats">
-        <div class="hstat"><div class="hstat-num" data-target="2" data-suffix="+">0</div><div class="hstat-label">Clientes</div></div>
-        <div class="hstat"><div class="hstat-num" data-target="4" data-suffix="+">0</div><div class="hstat-label">Projetos</div></div>
-        <div class="hstat"><div class="hstat-num" data-target="24" data-suffix="/7">0</div><div class="hstat-label">Suporte</div></div>
-        <div class="hstat"><div class="hstat-num" data-target="100" data-suffix="%">0</div><div class="hstat-label">Dedicação</div></div>
       </div>
     </div>
 
@@ -358,13 +331,6 @@
 
   <script src="script.js"></script>
   <script>
-    /* contador dos stats */
-    document.querySelectorAll('.hstat-num').forEach(el => {
-      const target = parseInt(el.dataset.target), suffix = el.dataset.suffix || '';
-      let cur = 0; const step = Math.max(1, Math.floor(target / 35));
-      const t = setInterval(() => { cur += step; if (cur >= target) { cur = target; clearInterval(t); } el.textContent = cur + suffix; }, 40);
-    });
-
     /* revelação ao rolar */
     const obs = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); }), { threshold: 0.1 });
     document.querySelectorAll('.fade-in').forEach(el => obs.observe(el));
