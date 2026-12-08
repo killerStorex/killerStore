@@ -7,21 +7,136 @@
   <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800;900&family=Rajdhani:wght@300;400;500;600;700&family=Share+Tech+Mono&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
   <style>
-    /* ====== FALLBACK: garante que NADA fique invisível ====== */
-    .fade-in { opacity: 1 !important; transform: none !important; visibility: visible !important; }
-    .fade-in.visible { opacity: 1 !important; transform: translateY(0) !important; }
+    /* ===== HERO CLEAN / FUTURISTA ===== */
+    .hero {
+      position: relative;
+      min-height: 100vh;
+      display: flex; align-items: center; justify-content: center;
+      padding: 140px 24px 90px;
+      overflow: hidden;
+      background: transparent;
+    }
+    /* grid finíssimo de fundo */
+    .hero::before {
+      content: '';
+      position: absolute; inset: 0; z-index: 1;
+      background-image:
+        linear-gradient(rgba(0,240,255,0.035) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0,240,255,0.035) 1px, transparent 1px);
+      background-size: 80px 80px;
+      -webkit-mask-image: radial-gradient(ellipse at center, black 15%, transparent 72%);
+              mask-image: radial-gradient(ellipse at center, black 15%, transparent 72%);
+    }
+    /* glow central bem suave */
+    .hero::after {
+      content: '';
+      position: absolute; inset: 0; z-index: 0;
+      background: radial-gradient(circle at 50% 38%, rgba(0,240,255,0.07), transparent 60%);
+    }
 
-    /* ====== Estilos do Carrinho ====== */
-    .modal-overlay { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.85); z-index: 1000; justify-content: center; align-items: center; backdrop-filter: blur(5px); }
-    .modal { background: #0a0a12; border: 1px solid #00f0ff; border-radius: 12px; padding: 24px; width: 90%; max-width: 500px; box-shadow: 0 0 30px rgba(0,240,255,0.3); color: #fff; }
-    .modal-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; border-bottom: 1px solid #333; padding-bottom: 10px; }
-    .modal-header h3 { font-family: 'Orbitron', sans-serif; color: #00f0ff; margin: 0; }
-    .modal-close { background: none; border: none; color: #ff006e; font-size: 24px; cursor: pointer; }
-    .cart-item { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; padding-bottom: 12px; border-bottom: 1px solid #222; }
-    .remove-btn { background: #ff006e; color: white; border: none; border-radius: 4px; padding: 4px 8px; cursor: pointer; font-size: 12px; margin-left: 10px; }
-    .cart-total { font-size: 1.2em; font-weight: bold; text-align: right; margin-top: 20px; color: #00ff88; font-family: 'Orbitron', sans-serif; }
-    .buy-btn { cursor: pointer; border: none; font-family: 'Orbitron', sans-serif; transition: all 0.3s; }
-    .buy-btn:hover { transform: translateY(-2px); box-shadow: 0 0 15px rgba(0,240,255,0.5); }
+    /* marcas de HUD nos cantos (discretas) */
+    .hud { position: absolute; width: 26px; height: 26px; border: 1px solid rgba(0,240,255,0.25); z-index: 2; }
+    .hud.tl { top: 130px; left: 40px;  border-right: none; border-bottom: none; }
+    .hud.tr { top: 130px; right: 40px; border-left: none;  border-bottom: none; }
+    .hud.bl { bottom: 70px; left: 40px;  border-right: none; border-top: none; }
+    .hud.br { bottom: 70px; right: 40px; border-left: none;  border-top: none; }
+
+    .hero-content {
+      position: relative; z-index: 3;
+      text-align: center; max-width: 920px;
+      animation: heroIn 1s ease both;
+    }
+    @keyframes heroIn { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+
+    /* eyebrow monospace */
+    .hero-eyebrow {
+      font-family: 'Share Tech Mono', monospace;
+      font-size: 12px; letter-spacing: 4px; text-transform: uppercase;
+      color: var(--cyan); opacity: .8;
+      display: inline-flex; align-items: center; gap: 10px;
+      margin-bottom: 30px;
+    }
+    .status-dot {
+      width: 8px; height: 8px; border-radius: 50%;
+      background: var(--green); box-shadow: 0 0 10px var(--green);
+      animation: pulse 1.4s infinite;
+    }
+    .cursor { color: var(--green); animation: blink 1s step-end infinite; }
+    @keyframes blink { 0%,50% { opacity: 1; } 51%,100% { opacity: 0; } }
+
+    /* título clean */
+    .hero .hero-title {
+      font-family: 'Orbitron', sans-serif;
+      font-weight: 800;
+      font-size: clamp(32px, 6.2vw, 64px);
+      line-height: 1.18; letter-spacing: 1px;
+      color: #fff; margin-bottom: 24px;
+    }
+    .hero .hero-title .accent {
+      background: var(--grad-cyan);
+      -webkit-background-clip: text; background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero .hero-sub {
+      font-size: clamp(15px, 2vw, 18px);
+      color: var(--text-muted);
+      max-width: 600px; margin: 0 auto 42px;
+      line-height: 1.7; font-weight: 400;
+    }
+
+    /* botões clean */
+    .hero-buttons { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; margin-bottom: 56px; }
+    .btn-neon {
+      background: var(--grad-cyan); color: #000;
+      padding: 15px 34px; border-radius: 6px; border: none;
+      font-family: 'Rajdhani', sans-serif; font-weight: 800; font-size: 14px;
+      text-transform: uppercase; letter-spacing: 2px; text-decoration: none;
+      cursor: pointer; transition: .3s; box-shadow: 0 0 22px var(--cyan-glow);
+    }
+    .btn-neon:hover { transform: translateY(-3px); box-shadow: 0 0 40px var(--cyan-glow); }
+    .btn-ghost {
+      background: transparent; color: var(--text-main);
+      padding: 15px 34px; border-radius: 6px;
+      border: 1px solid rgba(0,240,255,0.35);
+      font-family: 'Rajdhani', sans-serif; font-weight: 700; font-size: 14px;
+      text-transform: uppercase; letter-spacing: 2px; text-decoration: none;
+      cursor: pointer; transition: .3s;
+    }
+    .btn-ghost:hover { border-color: var(--cyan); background: rgba(0,240,255,0.06); transform: translateY(-3px); }
+
+    /* stats em linha com separadores finos */
+    .hero-stats { display: flex; justify-content: center; align-items: stretch; flex-wrap: wrap; }
+    .hstat { padding: 0 34px; border-left: 1px solid var(--border); }
+    .hstat:first-child { border-left: none; }
+    .hstat-num {
+      font-family: 'Orbitron', sans-serif; font-size: 30px; font-weight: 800; color: #fff;
+    }
+    .hstat-label {
+      font-family: 'Share Tech Mono', monospace; font-size: 11px;
+      letter-spacing: 2px; color: var(--text-muted); text-transform: uppercase; margin-top: 6px;
+    }
+
+    /* scroll hint */
+    .scroll-hint {
+      position: absolute; bottom: 26px; left: 50%; transform: translateX(-50%);
+      z-index: 3; display: flex; flex-direction: column; align-items: center; gap: 8px;
+      font-family: 'Share Tech Mono', monospace; font-size: 10px; letter-spacing: 3px;
+      color: var(--text-muted);
+    }
+    .scroll-hint .line {
+      width: 1px; height: 38px;
+      background: linear-gradient(var(--cyan), transparent);
+      animation: scrollLine 2s ease-in-out infinite;
+    }
+    @keyframes scrollLine { 0%{transform:scaleY(0);transform-origin:top} 50%{transform:scaleY(1);transform-origin:top} 50.1%{transform-origin:bottom} 100%{transform:scaleY(0);transform-origin:bottom} }
+
+    @media (max-width: 768px) {
+      .hud { display: none; }
+      .hstat { padding: 0 18px; }
+      .hero-buttons { flex-direction: column; }
+      .btn-neon, .btn-ghost { width: 100%; text-align: center; }
+    }
   </style>
 </head>
 <body>
@@ -49,169 +164,177 @@
       </div>
       <span class="logo-text">KILLER STORE</span>
     </a>
-
     <ul class="nav-links">
       <li><a href="#home">Início</a></li>
       <li><a href="#servicos">Loja</a></li>
       <li><a href="#portfolio">Portfólio</a></li>
     </ul>
-
     <div class="nav-actions">
       <button class="cart-btn" onclick="openCart()">🛒 Carrinho <span class="cart-count" id="cartCount">0</span></button>
       <a href="https://discord.gg/JJFfvUVMg" target="_blank" class="discord-btn">Discord</a>
     </div>
   </nav>
 
-  <!-- HERO -->
+  <!-- ===== HERO CLEAN ===== -->
   <section class="hero" id="home">
+    <div class="hud tl"></div><div class="hud tr"></div>
+    <div class="hud bl"></div><div class="hud br"></div>
+
     <div class="hero-content">
-      <div class="hero-badge"><span class="badge-dot"></span><span>Sistema Online • Atendimento 24/7</span></div>
-      <h1>TECNOLOGIA FEITA PARA<br><span class="gradient-text">ELEVAR SUA COMUNIDADE</span></h1>
-      <p>Bots e sites desenvolvidos com a identidade do seu projeto.</p>
+      <div class="hero-eyebrow">
+        <span class="status-dot"></span>
+        <span>KILLER_STORE // SISTEMA ONLINE</span>
+        <span class="cursor">_</span>
+      </div>
+
+      <h1 class="hero-title">
+        CRIAMOS TECNOLOGIA<br>
+        <span class="accent">QUE ELEVA COMUNIDADES</span>
+      </h1>
+
+      <p class="hero-sub">
+        Bots e sites sob medida. Código limpo, design futurista e entrega rápida para o seu servidor.
+      </p>
+
       <div class="hero-buttons">
-        <a href="#servicos" class="btn-primary">Ver Planos e Preços →</a>
-        <a href="https://discord.gg/JJFfvUVMg" target="_blank" class="btn-secondary">Fale no Discord</a>
+        <a href="#servicos" class="btn-neon">Ver Planos</a>
+        <a href="https://discord.gg/JJFfvUVMg" target="_blank" class="btn-ghost">Fale no Discord →</a>
+      </div>
+
+      <div class="hero-stats">
+        <div class="hstat"><div class="hstat-num" data-target="2" data-suffix="+">0</div><div class="hstat-label">Clientes</div></div>
+        <div class="hstat"><div class="hstat-num" data-target="4" data-suffix="+">0</div><div class="hstat-label">Projetos</div></div>
+        <div class="hstat"><div class="hstat-num" data-target="24" data-suffix="/7">0</div><div class="hstat-label">Suporte</div></div>
+        <div class="hstat"><div class="hstat-num" data-target="100" data-suffix="%">0</div><div class="hstat-label">Dedicação</div></div>
       </div>
     </div>
+
+    <div class="scroll-hint"><span>SCROLL</span><span class="line"></span></div>
   </section>
 
-  <!-- LOJA (PRODUTOS À VENDA) -->
+  <!-- LOJA -->
   <section class="section" id="servicos">
-    <div class="section-header">
+    <div class="section-header fade-in">
       <div class="section-label">Loja</div>
       <h2 class="section-title">NOSSOS PLANOS E PREÇOS</h2>
       <p class="section-subtitle">Escolha o ideal para o seu projeto e adicione ao carrinho.</p>
     </div>
-
     <div class="products-grid">
-      <div class="product-card">
+      <div class="product-card fade-in">
+        <div class="card-grid"></div><div class="mouse-glow"></div><div class="scanner-line"></div>
+        <div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+        <div class="product-image"><svg viewBox="0 0 200 200"><rect x="50" y="60" width="100" height="80" rx="10" fill="none" stroke="#00f0ff" stroke-width="3"/><circle cx="80" cy="90" r="8" fill="#00f0ff"/><circle cx="120" cy="90" r="8" fill="#00f0ff"/><path d="M 70 115 Q 100 125 130 115" stroke="#00f0ff" stroke-width="3" fill="none"/></svg></div>
         <div class="product-body">
-          <span class="product-tag">⚔️ Mais Vendido</span>
+          <span class="product-tag popular">⚔️ Mais Vendido</span>
           <h3>BOT FACÇÃO</h3>
           <p class="description">Gestão completa de facção: guerras, membros, rankings e log de batalhas.</p>
-          <div class="product-footer">
-            <div class="product-price"><span class="price-current">R$ 29,99</span></div>
-            <button class="buy-btn" onclick="addToCart('Bot Facção', 29.99)">Adicionar ao Carrinho</button>
-          </div>
+          <div class="product-footer"><div class="product-price"><span class="price-current">R$ 29,99</span></div><button class="buy-btn" onclick="addToCart('Bot Facção', 29.99)">Adicionar</button></div>
         </div>
       </div>
-
-      <div class="product-card">
+      <div class="product-card fade-in">
+        <div class="card-grid"></div><div class="mouse-glow"></div><div class="scanner-line"></div>
+        <div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+        <div class="product-image"><svg viewBox="0 0 200 200"><rect x="60" y="70" width="80" height="60" rx="5" fill="none" stroke="#00f0ff" stroke-width="3"/><line x1="70" y1="90" x2="130" y2="90" stroke="#00f0ff" stroke-width="2"/><line x1="70" y1="105" x2="110" y2="105" stroke="#00f0ff" stroke-width="2"/><circle cx="140" cy="80" r="15" fill="#ff006e"/></svg></div>
         <div class="product-body">
           <span class="product-tag">🎫 Essencial</span>
           <h3>BOT TICKET</h3>
           <p class="description">Sistema de tickets organizado com transcrição e suporte rápido.</p>
-          <div class="product-footer">
-            <div class="product-price"><span class="price-current">R$ 19,99</span></div>
-            <button class="buy-btn" onclick="addToCart('Bot Ticket', 19.99)">Adicionar ao Carrinho</button>
-          </div>
+          <div class="product-footer"><div class="product-price"><span class="price-current">R$ 19,99</span></div><button class="buy-btn" onclick="addToCart('Bot Ticket', 19.99)">Adicionar</button></div>
         </div>
       </div>
-
-      <div class="product-card">
+      <div class="product-card fade-in">
+        <div class="card-grid"></div><div class="mouse-glow"></div><div class="scanner-line"></div>
+        <div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+        <div class="product-image"><svg viewBox="0 0 200 200"><circle cx="100" cy="100" r="50" fill="none" stroke="#ff006e" stroke-width="3"/><polygon points="90,80 90,120 120,100" fill="#ff006e"/></svg></div>
         <div class="product-body">
           <span class="product-tag">🔴 Ao Vivo</span>
           <h3>BOT STREAMER</h3>
           <p class="description">Alertas de live, integração Twitch/YouTube e cargos automáticos.</p>
-          <div class="product-footer">
-            <div class="product-price"><span class="price-current">R$ 22,99</span></div>
-            <button class="buy-btn" onclick="addToCart('Bot Streamer', 22.99)">Adicionar ao Carrinho</button>
-          </div>
+          <div class="product-footer"><div class="product-price"><span class="price-current">R$ 22,99</span></div><button class="buy-btn" onclick="addToCart('Bot Streamer', 22.99)">Adicionar</button></div>
         </div>
       </div>
-
-      <div class="product-card">
+      <div class="product-card fade-in">
+        <div class="card-grid"></div><div class="mouse-glow"></div><div class="scanner-line"></div>
+        <div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+        <div class="product-image"><svg viewBox="0 0 200 200"><rect x="40" y="60" width="120" height="80" rx="5" fill="none" stroke="#b537f2" stroke-width="3"/><rect x="48" y="68" width="104" height="12" rx="2" fill="rgba(181,55,242,0.2)"/><circle cx="58" cy="74" r="3" fill="#ff006e"/><circle cx="68" cy="74" r="3" fill="#b537f2"/><circle cx="78" cy="74" r="3" fill="#00f0ff"/></svg></div>
         <div class="product-body">
           <span class="product-tag site">🌐 Entrada</span>
           <h3>SITE BÁSICO</h3>
           <p class="description">Site de apresentação, responsivo e com design limpo.</p>
-          <div class="product-footer">
-            <div class="product-price"><span class="price-current">R$ 59,99</span></div>
-            <button class="buy-btn" onclick="addToCart('Site Básico', 59.99)">Adicionar ao Carrinho</button>
-          </div>
+          <div class="product-footer"><div class="product-price"><span class="price-current">R$ 59,99</span></div><button class="buy-btn" onclick="addToCart('Site Básico', 59.99)">Adicionar</button></div>
         </div>
       </div>
-
-      <div class="product-card featured">
+      <div class="product-card featured fade-in">
+        <div class="card-grid"></div><div class="mouse-glow"></div><div class="scanner-line"></div>
+        <div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+        <div class="product-image"><svg viewBox="0 0 200 200"><rect x="40" y="50" width="120" height="90" rx="8" fill="none" stroke="#ff006e" stroke-width="3"/><rect x="48" y="58" width="104" height="15" rx="3" fill="rgba(255,0,110,0.2)"/><rect x="50" y="80" width="45" height="50" rx="3" fill="rgba(255,0,110,0.1)"/><rect x="100" y="80" width="45" height="22" rx="3" fill="rgba(181,55,242,0.1)"/><rect x="100" y="108" width="45" height="22" rx="3" fill="rgba(181,55,242,0.1)"/></svg></div>
         <div class="product-body">
           <span class="product-tag site">🚀 Recomendado</span>
           <h3>SITE AVANÇADO</h3>
           <p class="description">Múltiplas páginas, animações modernas e painel administrativo.</p>
-          <div class="product-footer">
-            <div class="product-price"><span class="price-current">R$ 99,99</span></div>
-            <button class="buy-btn" onclick="addToCart('Site Avançado', 99.99)">Adicionar ao Carrinho</button>
-          </div>
+          <div class="product-footer"><div class="product-price"><span class="price-current">R$ 99,99</span></div><button class="buy-btn" onclick="addToCart('Site Avançado', 99.99)">Adicionar</button></div>
         </div>
       </div>
-
-      <div class="product-card">
+      <div class="product-card fade-in">
+        <div class="card-grid"></div><div class="mouse-glow"></div><div class="scanner-line"></div>
+        <div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+        <div class="product-image"><svg viewBox="0 0 200 200"><circle cx="100" cy="100" r="70" fill="none" stroke="#00f0ff" stroke-width="1" opacity="0.3"><animate attributeName="r" values="65;75;65" dur="3s" repeatCount="indefinite"/></circle><rect x="60" y="70" width="80" height="55" rx="8" fill="none" stroke="#00f0ff" stroke-width="3"/><circle cx="135" cy="75" r="15" fill="#ff006e"/><text x="135" y="80" text-anchor="middle" fill="#fff" font-size="14" font-weight="bold" font-family="Orbitron">K</text></svg></div>
         <div class="product-body">
           <span class="product-tag site">👑 Premium</span>
           <h3>SITE COMPLETO</h3>
           <p class="description">Projeto sob medida, domínio, hospedagem 1 ano e suporte VIP.</p>
-          <div class="product-footer">
-            <div class="product-price"><span class="price-current">R$ 149,99</span></div>
-            <button class="buy-btn" onclick="addToCart('Site Completo', 149.99)">Adicionar ao Carrinho</button>
-          </div>
+          <div class="product-footer"><div class="product-price"><span class="price-current">R$ 149,99</span></div><button class="buy-btn" onclick="addToCart('Site Completo', 149.99)">Adicionar</button></div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- PORTFÓLIO (PROJETOS JÁ ENTREGUES) -->
+  <!-- PORTFÓLIO -->
   <section class="section" id="portfolio">
-    <div class="section-header">
+    <div class="section-header fade-in">
       <div class="section-label">Trabalhos Realizados</div>
       <h2 class="section-title">NOSSO PORTFÓLIO</h2>
       <p class="section-subtitle">Projetos reais que já desenvolvi.</p>
     </div>
-
     <div class="products-grid">
-      <div class="product-card">
+      <div class="product-card fade-in">
+        <div class="card-grid"></div><div class="mouse-glow"></div><div class="scanner-line"></div>
+        <div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
         <div class="product-body">
           <span class="product-tag popular">⚔️ Projeto Entregue</span>
           <h3>BOT MARKETADA</h3>
           <p class="description">Bot para a Facção Peste com sistema de gestão e guerras.</p>
-          <div class="product-footer">
-            <div class="product-price"><span class="price-current" style="color:#00ff88;">✅ Concluído</span></div>
-            <a href="https://discord.gg/be2AUzja" target="_blank" class="buy-btn" style="text-decoration:none; text-align:center;">Ver Projeto</a>
-          </div>
+          <div class="product-footer"><div class="product-price"><span class="price-current" style="color:#00ff88;-webkit-text-fill-color:#00ff88;">✅ Concluído</span></div><a href="https://discord.gg/be2AUzja" target="_blank" class="buy-btn" style="text-decoration:none;text-align:center;">Ver Projeto</a></div>
         </div>
       </div>
-
-      <div class="product-card">
+      <div class="product-card fade-in">
+        <div class="card-grid"></div><div class="mouse-glow"></div><div class="scanner-line"></div>
+        <div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
         <div class="product-body">
           <span class="product-tag">🤖 Projeto Entregue</span>
           <h3>BOT KILLER STORE</h3>
           <p class="description">Bot oficial da loja com tickets e painel admin.</p>
-          <div class="product-footer">
-            <div class="product-price"><span class="price-current" style="color:#00ff88;">✅ Concluído</span></div>
-            <a href="https://discord.gg/JJFfvUVMg" target="_blank" class="buy-btn" style="text-decoration:none; text-align:center;">Ver Projeto</a>
-          </div>
+          <div class="product-footer"><div class="product-price"><span class="price-current" style="color:#00ff88;-webkit-text-fill-color:#00ff88;">✅ Concluído</span></div><a href="https://discord.gg/JJFfvUVMg" target="_blank" class="buy-btn" style="text-decoration:none;text-align:center;">Ver Projeto</a></div>
         </div>
       </div>
-
-      <div class="product-card">
+      <div class="product-card fade-in">
+        <div class="card-grid"></div><div class="mouse-glow"></div><div class="scanner-line"></div>
+        <div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
         <div class="product-body">
           <span class="product-tag site">🌐 Projeto Entregue</span>
           <h3>SITE DEMON SLAYER</h3>
           <p class="description">Site temático responsivo com animações suaves.</p>
-          <div class="product-footer">
-            <div class="product-price"><span class="price-current" style="color:#00ff88;">✅ Concluído</span></div>
-            <a href="https://killerxzz.github.io/xtreino-demon-slayer-oficial/" target="_blank" class="buy-btn" style="text-decoration:none; text-align:center;">Ver Site</a>
-          </div>
+          <div class="product-footer"><div class="product-price"><span class="price-current" style="color:#00ff88;-webkit-text-fill-color:#00ff88;">✅ Concluído</span></div><a href="https://killerxzz.github.io/xtreino-demon-slayer-oficial/" target="_blank" class="buy-btn" style="text-decoration:none;text-align:center;">Ver Site</a></div>
         </div>
       </div>
-
-      <div class="product-card">
+      <div class="product-card fade-in">
+        <div class="card-grid"></div><div class="mouse-glow"></div><div class="scanner-line"></div>
+        <div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
         <div class="product-body">
           <span class="product-tag site">🌐 Projeto Entregue</span>
           <h3>SITE DEMON SLAYER INTENSIVO</h3>
           <p class="description">Versão premium com múltiplas páginas e recursos avançados.</p>
-          <div class="product-footer">
-            <div class="product-price"><span class="price-current" style="color:#00ff88;">✅ Concluído</span></div>
-            <a href="https://demon-slayer-intensivo.github.io/demon-slayer-site/" target="_blank" class="buy-btn" style="text-decoration:none; text-align:center;">Ver Site</a>
-          </div>
+          <div class="product-footer"><div class="product-price"><span class="price-current" style="color:#00ff88;-webkit-text-fill-color:#00ff88;">✅ Concluído</span></div><a href="https://demon-slayer-intensivo.github.io/demon-slayer-site/" target="_blank" class="buy-btn" style="text-decoration:none;text-align:center;">Ver Site</a></div>
         </div>
       </div>
     </div>
@@ -222,88 +345,60 @@
     <div class="footer-logo">KILLER STORE</div>
     <p class="footer-text">Sites & Bots • Tecnologia de ponta para sua comunidade</p>
     <a href="https://discord.gg/JJFfvUVMg" target="_blank" class="btn-primary">💬 Entrar no Discord</a>
+    <p class="footer-note">KILLER STORE • SITES & BOTS • Todos os direitos reservados © 2026</p>
   </footer>
 
-  <!-- MODAL DO CARRINHO -->
+  <!-- MODAL CARRINHO -->
   <div class="modal-overlay" id="cartModal">
     <div class="modal">
-      <div class="modal-header">
-        <h3>🛒 SEU CARRINHO</h3>
-        <button class="modal-close" onclick="closeCart()">✕</button>
-      </div>
-      <div class="modal-body" id="cartBody">
-        <p style="text-align:center; color:#888;">Seu carrinho está vazio.</p>
-      </div>
+      <div class="modal-header"><h3>🛒 SEU CARRINHO</h3><button class="modal-close" onclick="closeCart()">✕</button></div>
+      <div class="modal-body" id="cartBody"><p class="cart-empty">Seu carrinho está vazio.</p></div>
     </div>
   </div>
 
-  <!-- SCRIPT DO SEU SITE (starfield etc) -->
   <script src="script.js"></script>
-
-  <!-- SCRIPT DO CARRINHO + REVELAÇÃO -->
   <script>
-    // ==== Revelação ao rolar (garante que os cards apareçam) ====
-    const observer = new IntersectionObserver((entries) => {
-      entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
-    }, { threshold: 0.1 });
-    document.querySelectorAll('.fade-in, .product-card, .section-header').forEach(el => observer.observe(el));
+    /* contador dos stats */
+    document.querySelectorAll('.hstat-num').forEach(el => {
+      const target = parseInt(el.dataset.target), suffix = el.dataset.suffix || '';
+      let cur = 0; const step = Math.max(1, Math.floor(target / 35));
+      const t = setInterval(() => { cur += step; if (cur >= target) { cur = target; clearInterval(t); } el.textContent = cur + suffix; }, 40);
+    });
 
-    // ==== Carrinho ====
+    /* revelação ao rolar */
+    const obs = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); }), { threshold: 0.1 });
+    document.querySelectorAll('.fade-in').forEach(el => obs.observe(el));
+
+    /* carrinho */
     let cart = [];
-
     function addToCart(name, price) {
-      cart.push({ name, price });
-      updateCartUI();
-      const btn = event.target;
-      const originalText = btn.innerText;
-      btn.innerText = "✓ Adicionado!";
-      btn.style.background = "#00ff88";
-      btn.style.color = "#000";
-      setTimeout(() => {
-        btn.innerText = originalText;
-        btn.style.background = "";
-        btn.style.color = "";
-      }, 1000);
+      cart.push({ name, price }); updateCartUI();
+      const b = event.target, o = b.innerText;
+      b.innerText = "✓ Adicionado!"; b.style.background = "#00ff88"; b.style.color = "#000";
+      setTimeout(() => { b.innerText = o; b.style.background = ""; b.style.color = ""; }, 1000);
     }
-
-    function removeFromCart(index) { cart.splice(index, 1); updateCartUI(); }
-
+    function removeFromCart(i) { cart.splice(i, 1); updateCartUI(); }
     function updateCartUI() {
       document.getElementById('cartCount').innerText = cart.length;
-      const cartBody = document.getElementById('cartBody');
-      if (cart.length === 0) {
-        cartBody.innerHTML = '<p style="text-align:center; color:#888;">Seu carrinho está vazio.</p>';
-        return;
-      }
-      let total = 0;
-      let html = '<ul style="list-style:none; padding:0; margin:0;">';
-      cart.forEach((item, index) => {
-        total += item.price;
-        html += `<li class="cart-item"><span>${item.name}</span><div style="display:flex; align-items:center;"><span style="color:#00f0ff; font-weight:bold;">R$ ${item.price.toFixed(2).replace('.', ',')}</span><button class="remove-btn" onclick="removeFromCart(${index})">X</button></div></li>`;
-      });
-      html += '</ul>';
-      html += `<div class="cart-total">Total: R$ ${total.toFixed(2).replace('.', ',')}</div>`;
-      html += `<button onclick="checkout()" class="btn-primary" style="width:100%; margin-top:20px; padding:12px; font-size:16px; cursor:pointer; border:none;">Finalizar Compra no Discord</button>`;
-      cartBody.innerHTML = html;
+      const body = document.getElementById('cartBody');
+      if (!cart.length) { body.innerHTML = '<p class="cart-empty">Seu carrinho está vazio.</p>'; return; }
+      let total = 0, html = '';
+      cart.forEach((it, i) => { total += it.price; html += `<div class="cart-item"><span class="cart-item-name">${it.name}</span><div style="display:flex;align-items:center;"><span class="cart-item-price">R$ ${it.price.toFixed(2).replace('.',',')}</span><button class="cart-remove" onclick="removeFromCart(${i})">✕</button></div></div>`; });
+      html += `<div class="cart-total"><span>Total:</span><span class="cart-total-value">R$ ${total.toFixed(2).replace('.',',')}</span></div>`;
+      html += `<button class="checkout-btn" onclick="checkout()">Finalizar Compra no Discord</button>`;
+      body.innerHTML = html;
     }
-
     function checkout() {
-      if (cart.length === 0) return;
-      const purchaseId = 'KLL-' + Math.random().toString(36).substr(2, 6).toUpperCase();
-      let total = cart.reduce((sum, item) => sum + item.price, 0);
-      let itemsList = cart.map(item => `▪️ ${item.name} - R$ ${item.price.toFixed(2).replace('.', ',')}`).join('\n');
-      const message = `🛒 **NOVA COMPRA - KILLER STORE**\n🆔 **ID da Compra:** \`${purchaseId}\`\n\n📦 **Itens do Pedido:**\n${itemsList}\n\n💰 **Valor Total:** R$ ${total.toFixed(2).replace('.', ',')}\n\n*Aguardo as instruções de pagamento!*`;
-      navigator.clipboard.writeText(message).then(() => {
-        alert(`✅ Pedido gerado!\n\nID: ${purchaseId}\n\nMensagem COPIADA. Cole (Ctrl+V) no Discord!`);
-        window.open('https://discord.gg/JJFfvUVMg', '_blank');
-      }).catch(() => {
-        alert(`ID da Compra: ${purchaseId}\n\nCopie manualmente: ${message}`);
-        window.open('https://discord.gg/JJFfvUVMg', '_blank');
-      });
+      if (!cart.length) return;
+      const id = 'KLL-' + Math.random().toString(36).substr(2,6).toUpperCase();
+      const total = cart.reduce((s,i) => s+i.price, 0);
+      const list = cart.map(i => `▪️ ${i.name} - R$ ${i.price.toFixed(2).replace('.',',')}`).join('\n');
+      const msg = `🛒 **NOVA COMPRA - KILLER STORE**\n🆔 **ID:** \`${id}\`\n\n📦 **Itens:**\n${list}\n\n💰 **Total:** R$ ${total.toFixed(2).replace('.',',')}\n\n*Aguardo instruções de pagamento!*`;
+      navigator.clipboard.writeText(msg).then(() => { alert(`✅ Pedido gerado! ID: ${id}\n\nMensagem COPIADA. Cole (Ctrl+V) no Discord!`); window.open('https://discord.gg/JJFfvUVMg','_blank'); })
+        .catch(() => { alert(`ID: ${id}\n\nCopie manualmente:\n${msg}`); window.open('https://discord.gg/JJFfvUVMg','_blank'); });
     }
-
-    function openCart() { document.getElementById('cartModal').style.display = 'flex'; }
-    function closeCart() { document.getElementById('cartModal').style.display = 'none'; }
+    function openCart() { document.getElementById('cartModal').classList.add('active'); }
+    function closeCart() { document.getElementById('cartModal').classList.remove('active'); }
     document.getElementById('cartModal').addEventListener('click', function(e) { if (e.target === this) closeCart(); });
   </script>
 </body>
