@@ -1,15 +1,22 @@
-// ===== STARFIELD =====
+// ===== STARFIELD INTERATIVO =====
 const canvas = document.getElementById('starfield');
 const ctx = canvas.getContext('2d');
+let mouseX = window.innerWidth / 2;
+let mouseY = window.innerHeight / 2;
+
 function resize() {
   canvas.width = window.innerWidth;
   canvas.height = window.innerHeight;
 }
 resize();
 window.addEventListener('resize', resize);
+window.addEventListener('mousemove', (e) => {
+  mouseX = e.clientX;
+  mouseY = e.clientY;
+});
 
 const stars = [];
-for (let i = 0; i < 140; i++) {
+for (let i = 0; i < 150; i++) {
   stars.push({
     x: Math.random() * canvas.width - canvas.width / 2,
     y: Math.random() * canvas.height - canvas.height / 2,
@@ -18,17 +25,21 @@ for (let i = 0; i < 140; i++) {
 }
 
 function animateStars() {
-  ctx.fillStyle = 'rgba(3, 3, 10, 0.18)';
+  ctx.fillStyle = 'rgba(3, 3, 10, 0.2)';
   ctx.fillRect(0, 0, canvas.width, canvas.height);
-  const cx = canvas.width / 2;
-  const cy = canvas.height / 2;
+
+  // Leve parallax seguindo o mouse
+  const offsetX = (mouseX - canvas.width / 2) * 0.04;
+  const offsetY = (mouseY - canvas.height / 2) * 0.04;
+  const cx = canvas.width / 2 - offsetX;
+  const cy = canvas.height / 2 - offsetY;
 
   for (let i = 0; i < stars.length; i++) {
     const star = stars[i];
-    star.z -= 0.75;
+    star.z -= 0.85;
     if (star.z <= 0) {
-      star.x = Math.random() * canvas.width - cx;
-      star.y = Math.random() * canvas.height - cy;
+      star.x = Math.random() * canvas.width - canvas.width / 2;
+      star.y = Math.random() * canvas.height - canvas.height / 2;
       star.z = canvas.width;
     }
     const k = 128 / star.z;
@@ -36,11 +47,11 @@ function animateStars() {
     const py = star.y * k + cy;
 
     if (px >= 0 && px < canvas.width && py >= 0 && py < canvas.height) {
-      const size = (1 - star.z / canvas.width) * 2;
-      const brightness = Math.min(255, Math.floor((1 - star.z / canvas.width) * 180));
-      if (i % 8 === 0) ctx.fillStyle = `rgba(0, 240, 255, ${brightness / 400})`;
-      else if (i % 11 === 0) ctx.fillStyle = `rgba(181, 55, 242, ${brightness / 400})`;
-      else ctx.fillStyle = `rgba(${brightness}, ${brightness}, ${brightness}, 0.55)`;
+      const size = (1 - star.z / canvas.width) * 2.1;
+      const brightness = Math.min(255, Math.floor((1 - star.z / canvas.width) * 190));
+      if (i % 7 === 0) ctx.fillStyle = `rgba(0, 240, 255, ${brightness / 360})`;
+      else if (i % 11 === 0) ctx.fillStyle = `rgba(181, 55, 242, ${brightness / 360})`;
+      else ctx.fillStyle = `rgba(${brightness}, ${brightness}, ${brightness}, 0.6)`;
 
       ctx.beginPath();
       ctx.arc(px, py, size, 0, Math.PI * 2);
@@ -51,26 +62,35 @@ function animateStars() {
 }
 animateStars();
 
-// ===== EFEITO 3D NOS CARDS =====
+// ===== TEXTO ROTATIVO NO TOPO =====
+const phrases = [
+  'KILLER_STORE // SISTEMA ONLINE',
+  'BOTS EXCLUSIVOS // DISCORD API',
+  'SITES FUTURISTAS // ALTA PERFORMANCE',
+  'SUPORTE 24/7 // ENTREGA RÁPIDA'
+];
+let phraseIdx = 0;
+const typingEl = document.getElementById('typingText');
+if (typingEl) {
+  setInterval(() => {
+    phraseIdx = (phraseIdx + 1) % phrases.length;
+    typingEl.style.opacity = '0';
+    setTimeout(() => {
+      typingEl.textContent = phrases[phraseIdx];
+      typingEl.style.opacity = '1';
+    }, 250);
+  }, 3500);
+}
+
+// ===== BRILHO DO MOUSE NOS CARDS =====
 document.querySelectorAll('.product-card').forEach(card => {
   const glow = card.querySelector('.mouse-glow');
-
   card.addEventListener('mousemove', (e) => {
     const rect = card.getBoundingClientRect();
-    const x = e.clientX - rect.left;
-    const y = e.clientY - rect.top;
-    const rotateX = ((y - rect.height / 2) / (rect.height / 2)) * -5;
-    const rotateY = ((x - rect.width / 2) / (rect.width / 2)) * 5;
-
-    card.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) scale(1.015)`;
     if (glow) {
-      glow.style.left = x + 'px';
-      glow.style.top = y + 'px';
+      glow.style.left = (e.clientX - rect.left) + 'px';
+      glow.style.top = (e.clientY - rect.top) + 'px';
     }
-  });
-
-  card.addEventListener('mouseleave', () => {
-    card.style.transform = 'perspective(1000px) rotateX(0) rotateY(0) scale(1)';
   });
 });
 
@@ -96,7 +116,7 @@ function filterProducts(category, btn) {
   });
 }
 
-// ===== CARRINHO UNIFICADO + LOCALSTORAGE =====
+// ===== CARRINHO =====
 let cart = JSON.parse(localStorage.getItem('killerStoreCart')) || [];
 
 function saveCart() {
@@ -132,9 +152,7 @@ function addToCart(name, price, btnEl) {
 
 function changeQty(index, delta) {
   cart[index].qty += delta;
-  if (cart[index].qty <= 0) {
-    cart.splice(index, 1);
-  }
+  if (cart[index].qty <= 0) cart.splice(index, 1);
   saveCart();
   renderCart();
 }
@@ -245,5 +263,4 @@ document.getElementById('cartModal').addEventListener('click', e => {
   if (e.target.id === 'cartModal') closeCart();
 });
 
-// Inicializa contador ao carregar página
 updateCartCount();
