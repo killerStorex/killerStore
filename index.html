@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Killer Store | Sites & Bots Profissionais</title>
   <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800;900&family=Rajdhani:wght@300;400;500;600;700&family=Share+Tech+Mono&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="style.css?v=2">
 </head>
 <body>
 
@@ -50,15 +50,23 @@
     </div>
   </nav>
 
-  <!-- ===== HERO ===== -->
+  <!-- ===== HERO FUTURISTA COM NÚCLEO HOLOGRÁFICO ===== -->
   <section class="hero" id="home">
     <div class="hud tl"></div><div class="hud tr"></div>
     <div class="hud bl"></div><div class="hud br"></div>
 
+    <!-- ANIMAÇÃO CONTÍNUA DE FUNDO NO TOPO -->
+    <div class="cyber-core-wrapper" aria-hidden="true">
+      <div class="cyber-ring ring-1"></div>
+      <div class="cyber-ring ring-2"></div>
+      <div class="cyber-ring ring-3"></div>
+      <div class="cyber-pulse"></div>
+    </div>
+
     <div class="hero-content">
       <div class="hero-eyebrow">
         <span class="status-dot"></span>
-        <span>KILLER_STORE // SISTEMA ONLINE</span>
+        <span id="typingText">KILLER_STORE // SISTEMA ONLINE</span>
         <span class="cursor">_</span>
       </div>
 
@@ -76,7 +84,7 @@
         <a href="https://discord.gg/JJFfvUVMg" target="_blank" class="btn-ghost">Fale no Discord →</a>
       </div>
 
-      <!-- PROVA SOCIAL / MÉTRICAS -->
+      <!-- MÉTRICAS -->
       <div class="stats">
         <div class="stat-item">
           <div class="stat-number">100%</div>
@@ -103,7 +111,6 @@
       <h2 class="section-title">NOSSOS PLANOS E PREÇOS</h2>
       <p class="section-subtitle">Filtre por categoria, compare os recursos e adicione ao carrinho.</p>
 
-      <!-- FILTROS DE CATEGORIA -->
       <div class="filter-tabs">
         <button class="filter-btn active" onclick="filterProducts('all', this)">Todos os Planos</button>
         <button class="filter-btn" onclick="filterProducts('bot', this)">🤖 Bots Discord</button>
@@ -112,7 +119,7 @@
     </div>
 
     <div class="products-grid" id="productsGrid">
-      <!-- BOT FACÇÃO (DESTAQUE) -->
+      <!-- BOT FACÇÃO -->
       <div class="product-card featured fade-in" data-category="bot">
         <div class="card-grid"></div><div class="mouse-glow"></div><div class="scanner-line"></div>
         <div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
@@ -216,7 +223,7 @@
         </div>
       </div>
 
-      <!-- SITE AVANÇADO (DESTAQUE) -->
+      <!-- SITE AVANÇADO -->
       <div class="product-card featured fade-in" data-category="site">
         <div class="card-grid"></div><div class="mouse-glow"></div><div class="scanner-line"></div>
         <div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
@@ -270,116 +277,111 @@
     </div>
   </section>
 
-  <!-- ===== PORTFÓLIO ===== -->
+  <!-- ===== PORTFÓLIO REDESENHADO ===== -->
   <section class="section" id="portfolio">
     <div class="section-header fade-in">
       <div class="section-label">Trabalhos Realizados</div>
       <h2 class="section-title">NOSSO PORTFÓLIO</h2>
-      <p class="section-subtitle">Projetos reais entregues para clientes e comunidades.</p>
+      <p class="section-subtitle">Projetos reais entregues e rodando para clientes e comunidades.</p>
     </div>
 
-    <div class="products-grid portfolio-grid">
-      <!-- BOT MARKETADA -->
-      <div class="product-card fade-in">
-        <div class="card-grid"></div><div class="mouse-glow"></div><div class="scanner-line"></div>
-        <div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
-        <!-- PREVIEW DISCORD -->
-        <div class="portfolio-preview discord-preview">
-          <div class="discord-embed">
-            <div class="embed-bar"></div>
-            <div class="embed-content">
-              <span class="embed-title">⚔️ SISTEMA DE GUERRAS // PESTE</span>
-              <span class="embed-line">Status: <strong>Ativo</strong> • Ranking: <strong>#1</strong></span>
-              <span class="embed-line muted">/guerra iniciar • /membros • /logs</span>
-            </div>
-          </div>
+    <div class="portfolio-grid">
+      <!-- CARD 1: BOT MARKETADA -->
+      <article class="showcase-card fade-in">
+        <div class="showcase-banner banner-bot-pink">
+          <div class="banner-grid"></div>
+          <div class="banner-orbit"></div>
+          <div class="banner-icon">⚔️</div>
+          <span class="banner-chip">DISCORD BOT // v2.4</span>
         </div>
-        <div class="product-body">
-          <span class="product-tag popular">⚔️ Bot Discord</span>
+        <div class="showcase-body">
+          <div class="showcase-meta">
+            <span class="product-tag popular">Facção & Guerras</span>
+            <span class="status-pill"><i class="dot-live"></i> Entregue</span>
+          </div>
           <h3>BOT MARKETADA</h3>
-          <p class="description">Bot exclusivo desenvolvido para a Facção Peste com gestão completa de membros e guerras.</p>
-          <div class="product-footer">
-            <span class="status-badge">● Entregue</span>
-            <a href="https://discord.gg/be2AUzja" target="_blank" class="buy-btn">Ver Comunidade →</a>
+          <p>Sistema exclusivo criado para a Facção Peste com controle de membros, registro de guerras e ranking automático.</p>
+          <div class="showcase-tags">
+            <span>/guerra</span>
+            <span>/ranking</span>
+            <span>/logs</span>
           </div>
+          <a href="https://discord.gg/be2AUzja" target="_blank" class="showcase-btn">Ver Comunidade →</a>
         </div>
-      </div>
+      </article>
 
-      <!-- BOT KILLER STORE -->
-      <div class="product-card fade-in">
-        <div class="card-grid"></div><div class="mouse-glow"></div><div class="scanner-line"></div>
-        <div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
-        <div class="portfolio-preview discord-preview">
-          <div class="discord-embed cyan-bar">
-            <div class="embed-bar"></div>
-            <div class="embed-content">
-              <span class="embed-title">🤖 KILLER_CORE // ATENDIMENTO</span>
-              <span class="embed-line">Tickets Abertos: <strong>Automático</strong></span>
-              <span class="embed-line muted">Transcrição • Painel Admin • Logs</span>
-            </div>
-          </div>
+      <!-- CARD 2: BOT KILLER STORE -->
+      <article class="showcase-card fade-in">
+        <div class="banner-grid"></div>
+        <div class="showcase-banner banner-bot-cyan">
+          <div class="banner-grid"></div>
+          <div class="banner-orbit"></div>
+          <div class="banner-icon">🤖</div>
+          <span class="banner-chip">SYSTEM CORE // ONLINE</span>
         </div>
-        <div class="product-body">
-          <span class="product-tag">🤖 Bot Oficial</span>
+        <div class="showcase-body">
+          <div class="showcase-meta">
+            <span class="product-tag">Automação & Tickets</span>
+            <span class="status-pill"><i class="dot-live"></i> Ativo 24/7</span>
+          </div>
           <h3>BOT KILLER STORE</h3>
-          <p class="description">Bot oficial da loja responsável pelo atendimento via tickets, vendas e painel administrativo.</p>
-          <div class="product-footer">
-            <span class="status-badge">● Online 24/7</span>
-            <a href="https://discord.gg/JJFfvUVMg" target="_blank" class="buy-btn">Testar no Discord →</a>
+          <p>Bot oficial da nossa loja com abertura de tickets inteligente, transcrições automáticas e painel administrativo.</p>
+          <div class="showcase-tags">
+            <span>Tickets</span>
+            <span>Painel Admin</span>
+            <span>Auto-Logs</span>
           </div>
+          <a href="https://discord.gg/JJFfvUVMg" target="_blank" class="showcase-btn">Testar no Discord →</a>
         </div>
-      </div>
+      </article>
 
-      <!-- SITE DEMON SLAYER -->
-      <div class="product-card fade-in">
-        <div class="card-grid"></div><div class="mouse-glow"></div><div class="scanner-line"></div>
-        <div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
-        <!-- PREVIEW NAVEGADOR -->
-        <div class="portfolio-preview browser-preview">
-          <div class="browser-top">
-            <span class="dot r"></span><span class="dot y"></span><span class="dot g"></span>
-            <span class="browser-url">xtreino-demon-slayer-oficial</span>
-          </div>
-          <div class="browser-screen ds-theme">
-            <span>DEMON SLAYER</span>
-            <small>Site Temático • Responsivo</small>
-          </div>
+      <!-- CARD 3: SITE DEMON SLAYER -->
+      <article class="showcase-card fade-in">
+        <div class="showcase-banner banner-site-red">
+          <div class="banner-grid"></div>
+          <div class="banner-orbit"></div>
+          <div class="banner-icon">🌐</div>
+          <span class="banner-chip">WEB DESIGN // RESPONSIVO</span>
         </div>
-        <div class="product-body">
-          <span class="product-tag site">🌐 Desenvolvimento Web</span>
+        <div class="showcase-body">
+          <div class="showcase-meta">
+            <span class="product-tag site">Landing Page</span>
+            <span class="status-pill"><i class="dot-live"></i> No Ar</span>
+          </div>
           <h3>SITE DEMON SLAYER</h3>
-          <p class="description">Site temático responsivo com identidade visual personalizada e animações suaves.</p>
-          <div class="product-footer">
-            <span class="status-badge">● Entregue</span>
-            <a href="https://killerxzz.github.io/xtreino-demon-slayer-oficial/" target="_blank" class="buy-btn">Acessar Site ↗</a>
+          <p>Site temático de alto impacto visual, totalmente responsivo para celular e PC com animações suaves.</p>
+          <div class="showcase-tags">
+            <span>HTML5 / CSS3</span>
+            <span>Animações</span>
+            <span>Mobile Ready</span>
           </div>
+          <a href="https://killerxzz.github.io/xtreino-demon-slayer-oficial/" target="_blank" class="showcase-btn">Visitar Site ↗</a>
         </div>
-      </div>
+      </article>
 
-      <!-- SITE DEMON SLAYER INTENSIVO -->
-      <div class="product-card fade-in">
-        <div class="card-grid"></div><div class="mouse-glow"></div><div class="scanner-line"></div>
-        <div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
-        <div class="portfolio-preview browser-preview">
-          <div class="browser-top">
-            <span class="dot r"></span><span class="dot y"></span><span class="dot g"></span>
-            <span class="browser-url">demon-slayer-intensivo</span>
-          </div>
-          <div class="browser-screen ds-pro-theme">
-            <span>DEMON SLAYER PRO</span>
-            <small>Multi-páginas • Recursos Avançados</small>
-          </div>
+      <!-- CARD 4: SITE DEMON SLAYER INTENSIVO -->
+      <article class="showcase-card fade-in">
+        <div class="showcase-banner banner-site-purple">
+          <div class="banner-grid"></div>
+          <div class="banner-orbit"></div>
+          <div class="banner-icon">👑</div>
+          <span class="banner-chip">WEB PRO // MULTI-PÁGINAS</span>
         </div>
-        <div class="product-body">
-          <span class="product-tag site">🌐 Web Premium</span>
+        <div class="showcase-body">
+          <div class="showcase-meta">
+            <span class="product-tag site">Projeto Avançado</span>
+            <span class="status-pill"><i class="dot-live"></i> No Ar</span>
+          </div>
           <h3>SITE DEMON SLAYER INTENSIVO</h3>
-          <p class="description">Versão avançada com múltiplas páginas, navegação fluida e recursos interativos.</p>
-          <div class="product-footer">
-            <span class="status-badge">● Entregue</span>
-            <a href="https://demon-slayer-intensivo.github.io/demon-slayer-site/" target="_blank" class="buy-btn">Acessar Site ↗</a>
+          <p>Versão completa com múltiplas páginas, navegação dinâmica e recursos avançados personalizados.</p>
+          <div class="showcase-tags">
+            <span>Multi-páginas</span>
+            <span>UI Futurista</span>
+            <span>Alta Performance</span>
           </div>
+          <a href="https://demon-slayer-intensivo.github.io/demon-slayer-site/" target="_blank" class="showcase-btn">Visitar Site ↗</a>
         </div>
-      </div>
+      </article>
     </div>
   </section>
 
@@ -431,6 +433,6 @@
     </div>
   </div>
 
-  <script src="script.js"></script>
+  <script src="script.js?v=2"></script>
 </body>
 </html>
