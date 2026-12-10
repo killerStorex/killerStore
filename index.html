@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Killer Store | Sites & Bots Profissionais</title>
   <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800;900&family=Rajdhani:wght@300;400;500;600;700&family=Share+Tech+Mono&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=2">
+  <link rel="stylesheet" href="style.css?v=3">
 </head>
 <body>
 
@@ -50,12 +50,11 @@
     </div>
   </nav>
 
-  <!-- ===== HERO FUTURISTA COM NÚCLEO HOLOGRÁFICO ===== -->
+  <!-- ===== HERO FUTURISTA (SEM SCROLL) ===== -->
   <section class="hero" id="home">
     <div class="hud tl"></div><div class="hud tr"></div>
     <div class="hud bl"></div><div class="hud br"></div>
 
-    <!-- ANIMAÇÃO CONTÍNUA DE FUNDO NO TOPO -->
     <div class="cyber-core-wrapper" aria-hidden="true">
       <div class="cyber-ring ring-1"></div>
       <div class="cyber-ring ring-2"></div>
@@ -76,7 +75,7 @@
       </h1>
 
       <p class="hero-sub">
-        Bots exclusivos para Discord e sites profissionais sob medida. Código limpo, design futurista e entrega rápida para o seu servidor.
+        Bots exclusivos para Discord e sites profissionais sob medida. Código limpo, visual futurista e entrega rápida.
       </p>
 
       <div class="hero-buttons">
@@ -84,15 +83,14 @@
         <a href="https://discord.gg/JJFfvUVMg" target="_blank" class="btn-ghost">Fale no Discord →</a>
       </div>
 
-      <!-- MÉTRICAS -->
       <div class="stats">
         <div class="stat-item">
           <div class="stat-number">100%</div>
-          <div class="stat-label">Código Sob Medida</div>
+          <div class="stat-label">Sob Medida</div>
         </div>
         <div class="stat-item">
           <div class="stat-number">24/7</div>
-          <div class="stat-label">Suporte via Ticket</div>
+          <div class="stat-label">Suporte Ticket</div>
         </div>
         <div class="stat-item">
           <div class="stat-number">&lt; 48h</div>
@@ -100,199 +98,207 @@
         </div>
       </div>
     </div>
-
-    <div class="scroll-hint"><span>SCROLL</span><span class="line"></span></div>
   </section>
 
-  <!-- ===== LOJA ===== -->
+  <!-- ===== LOJA ORGANZADA POR PACOTES ===== -->
   <section class="section" id="servicos">
     <div class="section-header fade-in">
       <div class="section-label">Catálogo Oficial</div>
-      <h2 class="section-title">NOSSOS PLANOS E PREÇOS</h2>
-      <p class="section-subtitle">Filtre por categoria, compare os recursos e adicione ao carrinho.</p>
+      <h2 class="section-title">PACOTES & SOLUÇÕES</h2>
+      <p class="section-subtitle">Escolha a categoria ideal para o seu projeto.</p>
 
       <div class="filter-tabs">
-        <button class="filter-btn active" onclick="filterProducts('all', this)">Todos os Planos</button>
+        <button class="filter-btn active" onclick="filterProducts('all', this)">Todos os Pacotes</button>
         <button class="filter-btn" onclick="filterProducts('bot', this)">🤖 Bots Discord</button>
         <button class="filter-btn" onclick="filterProducts('site', this)">🌐 Sites Web</button>
       </div>
     </div>
 
-    <div class="products-grid" id="productsGrid">
-      <!-- BOT FACÇÃO -->
-      <div class="product-card featured fade-in" data-category="bot">
-        <div class="card-grid"></div><div class="mouse-glow"></div><div class="scanner-line"></div>
-        <div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
-        <div class="product-image">
-          <svg viewBox="0 0 200 200"><rect x="50" y="60" width="100" height="80" rx="10" fill="none" stroke="#00f0ff" stroke-width="3"/><circle cx="80" cy="90" r="8" fill="#00f0ff"/><circle cx="120" cy="90" r="8" fill="#00f0ff"/><path d="M 70 115 Q 100 125 130 115" stroke="#00f0ff" stroke-width="3" fill="none"/></svg>
-        </div>
-        <div class="product-body">
-          <span class="product-tag popular">⚔️ Mais Vendido</span>
-          <h3>BOT FACÇÃO</h3>
-          <p class="description">Gestão completa para facções e clãs com automação total.</p>
-          <ul class="product-features">
-            <li><span class="feature-check">✓</span> Sistema de guerras e placar</li>
-            <li><span class="feature-check">✓</span> Ranking automático de membros</li>
-            <li><span class="feature-check">✓</span> Logs detalhados de batalhas</li>
-          </ul>
-          <div class="product-footer">
-            <div class="product-price">
-              <span class="price-period">Pagamento único</span>
-              <span class="price-current">R$ 29,99</span>
+    <!-- CATEGORIA: BOTS -->
+    <div class="category-block" data-group="bot">
+      <div class="category-title">
+        <span>🤖 BOTS PARA DISCORD</span>
+        <small>Automação completa para servidores, clãs e criadores</small>
+      </div>
+
+      <div class="products-grid">
+        <!-- BOT TICKET -->
+        <div class="product-card fade-in" data-category="bot">
+          <div class="mouse-glow"></div>
+          <div class="product-image">
+            <svg viewBox="0 0 200 200"><rect x="60" y="70" width="80" height="60" rx="5" fill="none" stroke="#00f0ff" stroke-width="3"/><line x1="70" y1="90" x2="130" y2="90" stroke="#00f0ff" stroke-width="2"/><line x1="70" y1="105" x2="110" y2="105" stroke="#00f0ff" stroke-width="2"/><circle cx="140" cy="80" r="15" fill="#ff006e"/></svg>
+          </div>
+          <div class="product-body">
+            <span class="product-tag">🎫 Pacote Start</span>
+            <h3>BOT TICKET</h3>
+            <p class="description">Atendimento rápido e organizado no seu Discord.</p>
+            <ul class="product-features">
+              <li><span class="feature-check">✓</span> Painel por botões</li>
+              <li><span class="feature-check">✓</span> Logs e transcrição</li>
+              <li><span class="feature-check">✓</span> Avaliação de suporte</li>
+            </ul>
+            <div class="product-footer">
+              <div class="product-price">
+                <span class="price-period">Único</span>
+                <span class="price-current">R$ 19,99</span>
+              </div>
+              <button class="buy-btn" onclick="addToCart('Bot Ticket', 19.99, this)">Adicionar</button>
             </div>
-            <button class="buy-btn" onclick="addToCart('Bot Facção', 29.99, this)">Adicionar</button>
+          </div>
+        </div>
+
+        <!-- BOT STREAMER -->
+        <div class="product-card fade-in" data-category="bot">
+          <div class="mouse-glow"></div>
+          <div class="product-image">
+            <svg viewBox="0 0 200 200"><circle cx="100" cy="100" r="50" fill="none" stroke="#ff006e" stroke-width="3"/><polygon points="90,80 90,120 120,100" fill="#ff006e"/></svg>
+          </div>
+          <div class="product-body">
+            <span class="product-tag">🔴 Pacote Creator</span>
+            <h3>BOT STREAMER</h3>
+            <p class="description">Notificações automáticas sempre que abrir live.</p>
+            <ul class="product-features">
+              <li><span class="feature-check">✓</span> Twitch & YouTube</li>
+              <li><span class="feature-check">✓</span> Cargo "Em Live" automático</li>
+              <li><span class="feature-check">✓</span> Embed personalizado</li>
+            </ul>
+            <div class="product-footer">
+              <div class="product-price">
+                <span class="price-period">Único</span>
+                <span class="price-current">R$ 22,99</span>
+              </div>
+              <button class="buy-btn" onclick="addToCart('Bot Streamer', 22.99, this)">Adicionar</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- BOT FACÇÃO (DESTAQUE) -->
+        <div class="product-card featured fade-in" data-category="bot">
+          <div class="mouse-glow"></div>
+          <div class="product-image">
+            <svg viewBox="0 0 200 200"><rect x="50" y="60" width="100" height="80" rx="10" fill="none" stroke="#00f0ff" stroke-width="3"/><circle cx="80" cy="90" r="8" fill="#00f0ff"/><circle cx="120" cy="90" r="8" fill="#00f0ff"/><path d="M 70 115 Q 100 125 130 115" stroke="#00f0ff" stroke-width="3" fill="none"/></svg>
+          </div>
+          <div class="product-body">
+            <span class="product-tag popular">⚔️ Mais Vendido</span>
+            <h3>BOT FACÇÃO PRO</h3>
+            <p class="description">Gestão completa para facções, clãs e organizações.</p>
+            <ul class="product-features">
+              <li><span class="feature-check">✓</span> Sistema de guerras e placar</li>
+              <li><span class="feature-check">✓</span> Ranking e controle de membros</li>
+              <li><span class="feature-check">✓</span> Logs detalhados de batalhas</li>
+            </ul>
+            <div class="product-footer">
+              <div class="product-price">
+                <span class="price-period">Único</span>
+                <span class="price-current">R$ 29,99</span>
+              </div>
+              <button class="buy-btn" onclick="addToCart('Bot Facção Pro', 29.99, this)">Adicionar</button>
+            </div>
           </div>
         </div>
       </div>
+    </div>
 
-      <!-- BOT TICKET -->
-      <div class="product-card fade-in" data-category="bot">
-        <div class="card-grid"></div><div class="mouse-glow"></div><div class="scanner-line"></div>
-        <div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
-        <div class="product-image">
-          <svg viewBox="0 0 200 200"><rect x="60" y="70" width="80" height="60" rx="5" fill="none" stroke="#00f0ff" stroke-width="3"/><line x1="70" y1="90" x2="130" y2="90" stroke="#00f0ff" stroke-width="2"/><line x1="70" y1="105" x2="110" y2="105" stroke="#00f0ff" stroke-width="2"/><circle cx="140" cy="80" r="15" fill="#ff006e"/></svg>
-        </div>
-        <div class="product-body">
-          <span class="product-tag">🎫 Essencial</span>
-          <h3>BOT TICKET</h3>
-          <p class="description">Atendimento organizado e profissional dentro do seu servidor.</p>
-          <ul class="product-features">
-            <li><span class="feature-check">✓</span> Painel com botões e categorias</li>
-            <li><span class="feature-check">✓</span> Transcrição salva em HTML/TXT</li>
-            <li><span class="feature-check">✓</span> Avaliação de atendimento</li>
-          </ul>
-          <div class="product-footer">
-            <div class="product-price">
-              <span class="price-period">Pagamento único</span>
-              <span class="price-current">R$ 19,99</span>
-            </div>
-            <button class="buy-btn" onclick="addToCart('Bot Ticket', 19.99, this)">Adicionar</button>
-          </div>
-        </div>
+    <!-- CATEGORIA: SITES -->
+    <div class="category-block" data-group="site">
+      <div class="category-title">
+        <span>🌐 DESENVOLVIMENTO WEB</span>
+        <small>Sites modernos, rápidos e prontos para celular e computador</small>
       </div>
 
-      <!-- BOT STREAMER -->
-      <div class="product-card fade-in" data-category="bot">
-        <div class="card-grid"></div><div class="mouse-glow"></div><div class="scanner-line"></div>
-        <div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
-        <div class="product-image">
-          <svg viewBox="0 0 200 200"><circle cx="100" cy="100" r="50" fill="none" stroke="#ff006e" stroke-width="3"/><polygon points="90,80 90,120 120,100" fill="#ff006e"/></svg>
-        </div>
-        <div class="product-body">
-          <span class="product-tag">🔴 Ao Vivo</span>
-          <h3>BOT STREAMER</h3>
-          <p class="description">Divulgação automática de lives para criadores de conteúdo.</p>
-          <ul class="product-features">
-            <li><span class="feature-check">✓</span> Alertas Twitch e YouTube</li>
-            <li><span class="feature-check">✓</span> Cargo automático "Em Live"</li>
-            <li><span class="feature-check">✓</span> Embed personalizado com preview</li>
-          </ul>
-          <div class="product-footer">
-            <div class="product-price">
-              <span class="price-period">Pagamento único</span>
-              <span class="price-current">R$ 22,99</span>
+      <div class="products-grid">
+        <!-- SITE BÁSICO -->
+        <div class="product-card fade-in" data-category="site">
+          <div class="mouse-glow"></div>
+          <div class="product-image">
+            <svg viewBox="0 0 200 200"><rect x="40" y="60" width="120" height="80" rx="5" fill="none" stroke="#b537f2" stroke-width="3"/><rect x="48" y="68" width="104" height="12" rx="2" fill="rgba(181,55,242,0.2)"/><circle cx="58" cy="74" r="3" fill="#ff006e"/><circle cx="68" cy="74" r="3" fill="#b537f2"/><circle cx="78" cy="74" r="3" fill="#00f0ff"/></svg>
+          </div>
+          <div class="product-body">
+            <span class="product-tag site">🌐 Pacote Essencial</span>
+            <h3>SITE BÁSICO</h3>
+            <p class="description">Página única limpa e responsiva para seu projeto.</p>
+            <ul class="product-features">
+              <li><span class="feature-check">✓</span> Layout PC e Mobile</li>
+              <li><span class="feature-check">✓</span> Links diretos para Discord</li>
+              <li><span class="feature-check">✓</span> Entrega rápida</li>
+            </ul>
+            <div class="product-footer">
+              <div class="product-price">
+                <span class="price-period">Único</span>
+                <span class="price-current">R$ 59,99</span>
+              </div>
+              <button class="buy-btn" onclick="addToCart('Site Básico', 59.99, this)">Adicionar</button>
             </div>
-            <button class="buy-btn" onclick="addToCart('Bot Streamer', 22.99, this)">Adicionar</button>
           </div>
         </div>
-      </div>
 
-      <!-- SITE BÁSICO -->
-      <div class="product-card fade-in" data-category="site">
-        <div class="card-grid"></div><div class="mouse-glow"></div><div class="scanner-line"></div>
-        <div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
-        <div class="product-image">
-          <svg viewBox="0 0 200 200"><rect x="40" y="60" width="120" height="80" rx="5" fill="none" stroke="#b537f2" stroke-width="3"/><rect x="48" y="68" width="104" height="12" rx="2" fill="rgba(181,55,242,0.2)"/><circle cx="58" cy="74" r="3" fill="#ff006e"/><circle cx="68" cy="74" r="3" fill="#b537f2"/><circle cx="78" cy="74" r="3" fill="#00f0ff"/></svg>
-        </div>
-        <div class="product-body">
-          <span class="product-tag site">🌐 Entrada</span>
-          <h3>SITE BÁSICO</h3>
-          <p class="description">Landing page moderna para apresentar seu projeto ou servidor.</p>
-          <ul class="product-features">
-            <li><span class="feature-check">✓</span> Página única responsiva (PC/Celular)</li>
-            <li><span class="feature-check">✓</span> Botões diretos para Discord/Redes</li>
-            <li><span class="feature-check">✓</span> Design limpo e carregamento rápido</li>
-          </ul>
-          <div class="product-footer">
-            <div class="product-price">
-              <span class="price-period">Pagamento único</span>
-              <span class="price-current">R$ 59,99</span>
+        <!-- SITE AVANÇADO (DESTAQUE) -->
+        <div class="product-card featured fade-in" data-category="site">
+          <div class="mouse-glow"></div>
+          <div class="product-image">
+            <svg viewBox="0 0 200 200"><rect x="40" y="50" width="120" height="90" rx="8" fill="none" stroke="#ff006e" stroke-width="3"/><rect x="48" y="58" width="104" height="15" rx="3" fill="rgba(255,0,110,0.2)"/><rect x="50" y="80" width="45" height="50" rx="3" fill="rgba(255,0,110,0.1)"/><rect x="100" y="80" width="45" height="22" rx="3" fill="rgba(181,55,242,0.1)"/><rect x="100" y="108" width="45" height="22" rx="3" fill="rgba(181,55,242,0.1)"/></svg>
+          </div>
+          <div class="product-body">
+            <span class="product-tag site">🚀 Recomendado</span>
+            <h3>SITE AVANÇADO</h3>
+            <p class="description">Múltiplas páginas, animações e painel administrativo.</p>
+            <ul class="product-features">
+              <li><span class="feature-check">✓</span> Páginas ilimitadas</li>
+              <li><span class="feature-check">✓</span> Efeitos neon e interativos</li>
+              <li><span class="feature-check">✓</span> Painel ADM integrado</li>
+            </ul>
+            <div class="product-footer">
+              <div class="product-price">
+                <span class="price-period">Único</span>
+                <span class="price-current">R$ 99,99</span>
+              </div>
+              <button class="buy-btn" onclick="addToCart('Site Avançado', 99.99, this)">Adicionar</button>
             </div>
-            <button class="buy-btn" onclick="addToCart('Site Básico', 59.99, this)">Adicionar</button>
           </div>
         </div>
-      </div>
 
-      <!-- SITE AVANÇADO -->
-      <div class="product-card featured fade-in" data-category="site">
-        <div class="card-grid"></div><div class="mouse-glow"></div><div class="scanner-line"></div>
-        <div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
-        <div class="product-image">
-          <svg viewBox="0 0 200 200"><rect x="40" y="50" width="120" height="90" rx="8" fill="none" stroke="#ff006e" stroke-width="3"/><rect x="48" y="58" width="104" height="15" rx="3" fill="rgba(255,0,110,0.2)"/><rect x="50" y="80" width="45" height="50" rx="3" fill="rgba(255,0,110,0.1)"/><rect x="100" y="80" width="45" height="22" rx="3" fill="rgba(181,55,242,0.1)"/><rect x="100" y="108" width="45" height="22" rx="3" fill="rgba(181,55,242,0.1)"/></svg>
-        </div>
-        <div class="product-body">
-          <span class="product-tag site">🚀 Recomendado</span>
-          <h3>SITE AVANÇADO</h3>
-          <p class="description">Estrutura completa com animações futuristas e painel de controle.</p>
-          <ul class="product-features">
-            <li><span class="feature-check">✓</span> Múltiplas páginas e seções</li>
-            <li><span class="feature-check">✓</span> Animações e efeitos interativos</li>
-            <li><span class="feature-check">✓</span> Painel administrativo integrado</li>
-          </ul>
-          <div class="product-footer">
-            <div class="product-price">
-              <span class="price-period">Pagamento único</span>
-              <span class="price-current">R$ 99,99</span>
-            </div>
-            <button class="buy-btn" onclick="addToCart('Site Avançado', 99.99, this)">Adicionar</button>
+        <!-- SITE COMPLETO -->
+        <div class="product-card fade-in" data-category="site">
+          <div class="mouse-glow"></div>
+          <div class="product-image">
+            <svg viewBox="0 0 200 200"><circle cx="100" cy="100" r="70" fill="none" stroke="#00f0ff" stroke-width="1" opacity="0.3"><animate attributeName="r" values="65;75;65" dur="3s" repeatCount="indefinite"/></circle><rect x="60" y="70" width="80" height="55" rx="8" fill="none" stroke="#00f0ff" stroke-width="3"/><circle cx="135" cy="75" r="15" fill="#ff006e"/><text x="135" y="80" text-anchor="middle" fill="#fff" font-size="14" font-weight="bold" font-family="Orbitron">K</text></svg>
           </div>
-        </div>
-      </div>
-
-      <!-- SITE COMPLETO -->
-      <div class="product-card fade-in" data-category="site">
-        <div class="card-grid"></div><div class="mouse-glow"></div><div class="scanner-line"></div>
-        <div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
-        <div class="product-image">
-          <svg viewBox="0 0 200 200"><circle cx="100" cy="100" r="70" fill="none" stroke="#00f0ff" stroke-width="1" opacity="0.3"><animate attributeName="r" values="65;75;65" dur="3s" repeatCount="indefinite"/></circle><rect x="60" y="70" width="80" height="55" rx="8" fill="none" stroke="#00f0ff" stroke-width="3"/><circle cx="135" cy="75" r="15" fill="#ff006e"/><text x="135" y="80" text-anchor="middle" fill="#fff" font-size="14" font-weight="bold" font-family="Orbitron">K</text></svg>
-        </div>
-        <div class="product-body">
-          <span class="product-tag site">👑 Premium</span>
-          <h3>SITE COMPLETO</h3>
-          <p class="description">Solução definitiva pronta para rodar sem dor de cabeça.</p>
-          <ul class="product-features">
-            <li><span class="feature-check">✓</span> Projeto 100% personalizado</li>
-            <li><span class="feature-check">✓</span> Domínio + Hospedagem por 1 ano</li>
-            <li><span class="feature-check">✓</span> Suporte VIP prioritário</li>
-          </ul>
-          <div class="product-footer">
-            <div class="product-price">
-              <span class="price-period">Pagamento único</span>
-              <span class="price-current">R$ 149,99</span>
+          <div class="product-body">
+            <span class="product-tag site">👑 Pacote VIP</span>
+            <h3>SITE COMPLETO</h3>
+            <p class="description">Projeto 100% exclusivo com domínio e hospedagem.</p>
+            <ul class="product-features">
+              <li><span class="feature-check">✓</span> Design sob medida</li>
+              <li><span class="feature-check">✓</span> Domínio + Hospedagem 1 ano</li>
+              <li><span class="feature-check">✓</span> Suporte VIP prioritário</li>
+            </ul>
+            <div class="product-footer">
+              <div class="product-price">
+                <span class="price-period">Único</span>
+                <span class="price-current">R$ 149,99</span>
+              </div>
+              <button class="buy-btn" onclick="addToCart('Site Completo', 149.99, this)">Adicionar</button>
             </div>
-            <button class="buy-btn" onclick="addToCart('Site Completo', 149.99, this)">Adicionar</button>
           </div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- ===== PORTFÓLIO REDESENHADO ===== -->
+  <!-- ===== PORTFÓLIO COM IMAGENS REAIS ===== -->
   <section class="section" id="portfolio">
     <div class="section-header fade-in">
       <div class="section-label">Trabalhos Realizados</div>
       <h2 class="section-title">NOSSO PORTFÓLIO</h2>
-      <p class="section-subtitle">Projetos reais entregues e rodando para clientes e comunidades.</p>
+      <p class="section-subtitle">Projetos reais entregues para clientes e comunidades.</p>
     </div>
 
     <div class="portfolio-grid">
       <!-- CARD 1: BOT MARKETADA -->
       <article class="showcase-card fade-in">
-        <div class="showcase-banner banner-bot-pink">
-          <div class="banner-grid"></div>
-          <div class="banner-orbit"></div>
-          <div class="banner-icon">⚔️</div>
-          <span class="banner-chip">DISCORD BOT // v2.4</span>
+        <div class="showcase-media">
+          <img src="img/marketada.jpg" alt="Bot Marketada" onerror="this.style.display='none'">
+          <span class="media-badge">BOT DISCORD</span>
         </div>
         <div class="showcase-body">
           <div class="showcase-meta">
@@ -300,85 +306,58 @@
             <span class="status-pill"><i class="dot-live"></i> Entregue</span>
           </div>
           <h3>BOT MARKETADA</h3>
-          <p>Sistema exclusivo criado para a Facção Peste com controle de membros, registro de guerras e ranking automático.</p>
-          <div class="showcase-tags">
-            <span>/guerra</span>
-            <span>/ranking</span>
-            <span>/logs</span>
-          </div>
+          <p>Gestão de membros, guerras e ranking automático para a Facção Peste.</p>
           <a href="https://discord.gg/be2AUzja" target="_blank" class="showcase-btn">Ver Comunidade →</a>
         </div>
       </article>
 
       <!-- CARD 2: BOT KILLER STORE -->
       <article class="showcase-card fade-in">
-        <div class="banner-grid"></div>
-        <div class="showcase-banner banner-bot-cyan">
-          <div class="banner-grid"></div>
-          <div class="banner-orbit"></div>
-          <div class="banner-icon">🤖</div>
-          <span class="banner-chip">SYSTEM CORE // ONLINE</span>
+        <div class="showcase-media">
+          <img src="img/killerstore.png" alt="Bot Killer Store" onerror="this.style.display='none'">
+          <span class="media-badge">BOT OFICIAL</span>
         </div>
         <div class="showcase-body">
           <div class="showcase-meta">
-            <span class="product-tag">Automação & Tickets</span>
-            <span class="status-pill"><i class="dot-live"></i> Ativo 24/7</span>
+            <span class="product-tag">Tickets & Admin</span>
+            <span class="status-pill"><i class="dot-live"></i> Online 24/7</span>
           </div>
           <h3>BOT KILLER STORE</h3>
-          <p>Bot oficial da nossa loja com abertura de tickets inteligente, transcrições automáticas e painel administrativo.</p>
-          <div class="showcase-tags">
-            <span>Tickets</span>
-            <span>Painel Admin</span>
-            <span>Auto-Logs</span>
-          </div>
+          <p>Atendimento automático por tickets, vendas e painel administrativo.</p>
           <a href="https://discord.gg/JJFfvUVMg" target="_blank" class="showcase-btn">Testar no Discord →</a>
         </div>
       </article>
 
       <!-- CARD 3: SITE DEMON SLAYER -->
       <article class="showcase-card fade-in">
-        <div class="showcase-banner banner-site-red">
-          <div class="banner-grid"></div>
-          <div class="banner-orbit"></div>
-          <div class="banner-icon">🌐</div>
-          <span class="banner-chip">WEB DESIGN // RESPONSIVO</span>
+        <div class="showcase-media">
+          <img src="img/demonslayer.jpg" alt="Site Demon Slayer" onerror="this.style.display='none'">
+          <span class="media-badge">SITE WEB</span>
         </div>
         <div class="showcase-body">
           <div class="showcase-meta">
-            <span class="product-tag site">Landing Page</span>
+            <span class="product-tag site">XTreino Oficial</span>
             <span class="status-pill"><i class="dot-live"></i> No Ar</span>
           </div>
           <h3>SITE DEMON SLAYER</h3>
-          <p>Site temático de alto impacto visual, totalmente responsivo para celular e PC com animações suaves.</p>
-          <div class="showcase-tags">
-            <span>HTML5 / CSS3</span>
-            <span>Animações</span>
-            <span>Mobile Ready</span>
-          </div>
+          <p>Sistema de inscrições, ranking de equipes e visual temático responsivo.</p>
           <a href="https://killerxzz.github.io/xtreino-demon-slayer-oficial/" target="_blank" class="showcase-btn">Visitar Site ↗</a>
         </div>
       </article>
 
       <!-- CARD 4: SITE DEMON SLAYER INTENSIVO -->
       <article class="showcase-card fade-in">
-        <div class="showcase-banner banner-site-purple">
-          <div class="banner-grid"></div>
-          <div class="banner-orbit"></div>
-          <div class="banner-icon">👑</div>
-          <span class="banner-chip">WEB PRO // MULTI-PÁGINAS</span>
+        <div class="showcase-media">
+          <img src="img/demonslayer-pro.jpg" alt="Site Demon Slayer Intensivo" onerror="this.style.display='none'">
+          <span class="media-badge">SITE PRO</span>
         </div>
         <div class="showcase-body">
           <div class="showcase-meta">
-            <span class="product-tag site">Projeto Avançado</span>
+            <span class="product-tag site">Multi-páginas</span>
             <span class="status-pill"><i class="dot-live"></i> No Ar</span>
           </div>
           <h3>SITE DEMON SLAYER INTENSIVO</h3>
-          <p>Versão completa com múltiplas páginas, navegação dinâmica e recursos avançados personalizados.</p>
-          <div class="showcase-tags">
-            <span>Multi-páginas</span>
-            <span>UI Futurista</span>
-            <span>Alta Performance</span>
-          </div>
+          <p>Plataforma completa de campeonatos com agenda, ranking e área ADM.</p>
           <a href="https://demon-slayer-intensivo.github.io/demon-slayer-site/" target="_blank" class="showcase-btn">Visitar Site ↗</a>
         </div>
       </article>
@@ -390,24 +369,24 @@
     <div class="section-header fade-in">
       <div class="section-label">Passo a Passo</div>
       <h2 class="section-title">COMO FUNCIONA A ENTREGA</h2>
-      <p class="section-subtitle">Processo simples, rápido e transparente do pedido até a ativação.</p>
+      <p class="section-subtitle">Simples, rápido e seguro do pedido até a ativação.</p>
     </div>
 
     <div class="steps-grid">
       <div class="step-card fade-in">
         <div class="step-num">01</div>
-        <h3>Escolha o Plano</h3>
-        <p>Adicione os bots ou sites desejados ao seu carrinho aqui mesmo na loja.</p>
+        <h3>Escolha o Pacote</h3>
+        <p>Adicione os bots ou sites desejados ao carrinho.</p>
       </div>
       <div class="step-card fade-in">
         <div class="step-num">02</div>
         <h3>Gere o Pedido</h3>
-        <p>Clique em finalizar para gerar seu código ID único e copiar o resumo automático.</p>
+        <p>Finalize para gerar seu ID único e copiar o resumo.</p>
       </div>
       <div class="step-card fade-in">
         <div class="step-num">03</div>
         <h3>Ativação no Discord</h3>
-        <p>Cole o pedido no nosso servidor, realize o pagamento e receba seu projeto configurado.</p>
+        <p>Cole no ticket, faça o pagamento e receba seu projeto.</p>
       </div>
     </div>
   </section>
@@ -433,6 +412,6 @@
     </div>
   </div>
 
-  <script src="script.js?v=2"></script>
+  <script src="script.js?v=3"></script>
 </body>
 </html>
