@@ -1,38 +1,50 @@
 // ===== STARFIELD =====
 const canvas = document.getElementById('starfield');
 const ctx = canvas.getContext('2d');
-function resize() { canvas.width = window.innerWidth; canvas.height = window.innerHeight; }
+function resize() {
+  canvas.width = window.innerWidth;
+  canvas.height = window.innerHeight;
+}
 resize();
 window.addEventListener('resize', resize);
+
 const stars = [];
-for (let i = 0; i < 150; i++) {
-  stars.push({ x: Math.random() * canvas.width - canvas.width / 2, y: Math.random() * canvas.height - canvas.height / 2, z: Math.random() * canvas.width, o: Math.random() });
+for (let i = 0; i < 140; i++) {
+  stars.push({
+    x: Math.random() * canvas.width - canvas.width / 2,
+    y: Math.random() * canvas.height - canvas.height / 2,
+    z: Math.random() * canvas.width
+  });
 }
+
 function animateStars() {
-  ctx.fillStyle = 'rgba(3, 3, 10, 0.15)';
+  ctx.fillStyle = 'rgba(3, 3, 10, 0.18)';
   ctx.fillRect(0, 0, canvas.width, canvas.height);
-  const cx = canvas.width / 2, cy = canvas.height / 2;
+  const cx = canvas.width / 2;
+  const cy = canvas.height / 2;
+
   for (let i = 0; i < stars.length; i++) {
     const star = stars[i];
-    star.z -= 0.8;
-    if (star.z <= 0) { star.x = Math.random() * canvas.width - cx; star.y = Math.random() * canvas.height - cy; star.z = canvas.width; star.o = Math.random(); }
+    star.z -= 0.75;
+    if (star.z <= 0) {
+      star.x = Math.random() * canvas.width - cx;
+      star.y = Math.random() * canvas.height - cy;
+      star.z = canvas.width;
+    }
     const k = 128 / star.z;
-    const px = star.x * k + cx, py = star.y * k + cy;
+    const px = star.x * k + cx;
+    const py = star.y * k + cy;
+
     if (px >= 0 && px < canvas.width && py >= 0 && py < canvas.height) {
       const size = (1 - star.z / canvas.width) * 2;
       const brightness = Math.min(255, Math.floor((1 - star.z / canvas.width) * 180));
       if (i % 8 === 0) ctx.fillStyle = `rgba(0, 240, 255, ${brightness / 400})`;
       else if (i % 11 === 0) ctx.fillStyle = `rgba(181, 55, 242, ${brightness / 400})`;
-      else ctx.fillStyle = `rgba(${brightness}, ${brightness}, ${brightness}, 0.6)`;
-      ctx.beginPath(); ctx.arc(px, py, size, 0, Math.PI * 2); ctx.fill();
-      if (size > 0.8) {
-        ctx.strokeStyle = `rgba(0, 240, 255, ${(brightness / 400) * 0.2})`;
-        ctx.lineWidth = size / 3;
-        ctx.beginPath(); ctx.moveTo(px, py);
-        const angle = Math.atan2(py - cy, px - cx);
-        ctx.lineTo(px - Math.cos(angle) * 15 * (1 - star.z / canvas.width), py - Math.sin(angle) * 15 * (1 - star.z / canvas.width));
-        ctx.stroke();
-      }
+      else ctx.fillStyle = `rgba(${brightness}, ${brightness}, ${brightness}, 0.55)`;
+
+      ctx.beginPath();
+      ctx.arc(px, py, size, 0, Math.PI * 2);
+      ctx.fill();
     }
   }
   requestAnimationFrame(animateStars);
@@ -42,67 +54,196 @@ animateStars();
 // ===== EFEITO 3D NOS CARDS =====
 document.querySelectorAll('.product-card').forEach(card => {
   const glow = card.querySelector('.mouse-glow');
-  
+
   card.addEventListener('mousemove', (e) => {
     const rect = card.getBoundingClientRect();
     const x = e.clientX - rect.left;
     const y = e.clientY - rect.top;
-    const centerX = rect.width / 2;
-    const centerY = rect.height / 2;
-    
-    // Rotação 3D suave
-    const rotateX = ((y - centerY) / centerY) * -6;
-    const rotateY = ((x - centerX) / centerX) * 6;
-    
-    card.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) scale(1.02)`;
-    
-    // Brilho segue o mouse
+    const rotateX = ((y - rect.height / 2) / (rect.height / 2)) * -5;
+    const rotateY = ((x - rect.width / 2) / (rect.width / 2)) * 5;
+
+    card.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) scale(1.015)`;
     if (glow) {
       glow.style.left = x + 'px';
       glow.style.top = y + 'px';
     }
   });
-  
+
   card.addEventListener('mouseleave', () => {
     card.style.transform = 'perspective(1000px) rotateX(0) rotateY(0) scale(1)';
   });
 });
 
-// ===== CARRINHO =====
-let cart = [];
-function addToCart(name, price) { cart.push({ name, price }); updateCartCount(); showNotification(`✓ ${name} adicionado!`); }
-function removeFromCart(index) { cart.splice(index, 1); updateCartCount(); renderCart(); }
-function updateCartCount() { document.getElementById('cartCount').textContent = cart.length; }
-function openCart() { renderCart(); document.getElementById('cartModal').classList.add('active'); }
-function closeCart() { document.getElementById('cartModal').classList.remove('active'); }
+// ===== MENU MOBILE =====
+function toggleMobileMenu() {
+  document.getElementById('navLinks').classList.toggle('active');
+}
+function closeMobileMenu() {
+  document.getElementById('navLinks').classList.remove('active');
+}
+
+// ===== FILTRO DE PRODUTOS =====
+function filterProducts(category, btn) {
+  document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+
+  document.querySelectorAll('#productsGrid .product-card').forEach(card => {
+    if (category === 'all' || card.dataset.category === category) {
+      card.classList.remove('hidden');
+    } else {
+      card.classList.add('hidden');
+    }
+  });
+}
+
+// ===== CARRINHO UNIFICADO + LOCALSTORAGE =====
+let cart = JSON.parse(localStorage.getItem('killerStoreCart')) || [];
+
+function saveCart() {
+  localStorage.setItem('killerStoreCart', JSON.stringify(cart));
+  updateCartCount();
+}
+
+function updateCartCount() {
+  const totalItems = cart.reduce((sum, item) => sum + item.qty, 0);
+  document.getElementById('cartCount').textContent = totalItems;
+}
+
+function addToCart(name, price, btnEl) {
+  const existing = cart.find(item => item.name === name);
+  if (existing) {
+    existing.qty += 1;
+  } else {
+    cart.push({ name, price, qty: 1 });
+  }
+  saveCart();
+  showNotification(`✓ ${name} adicionado ao carrinho!`);
+
+  if (btnEl) {
+    const original = btnEl.innerText;
+    btnEl.innerText = '✓ Adicionado';
+    btnEl.style.background = '#00ff88';
+    setTimeout(() => {
+      btnEl.innerText = original;
+      btnEl.style.background = '';
+    }, 900);
+  }
+}
+
+function changeQty(index, delta) {
+  cart[index].qty += delta;
+  if (cart[index].qty <= 0) {
+    cart.splice(index, 1);
+  }
+  saveCart();
+  renderCart();
+}
+
+function removeFromCart(index) {
+  cart.splice(index, 1);
+  saveCart();
+  renderCart();
+}
+
+function openCart() {
+  renderCart();
+  document.getElementById('cartModal').classList.add('active');
+}
+
+function closeCart() {
+  document.getElementById('cartModal').classList.remove('active');
+}
+
 function renderCart() {
   const body = document.getElementById('cartBody');
-  if (cart.length === 0) { body.innerHTML = '<div class="cart-empty">Seu carrinho está vazio.</div>'; return; }
-  let html = '', total = 0;
+  if (cart.length === 0) {
+    body.innerHTML = '<div class="cart-empty">Seu carrinho está vazio.<br><small>Escolha um plano na loja para começar.</small></div>';
+    return;
+  }
+
+  let html = '';
+  let total = 0;
+
   cart.forEach((item, index) => {
-    total += item.price;
-    html += `<div class="cart-item"><div><div class="cart-item-name">${item.name}</div><div class="cart-item-price">R$ ${item.price.toFixed(2)}/mês</div></div><button class="cart-remove" onclick="removeFromCart(${index})">✕</button></div>`;
+    const subtotal = item.price * item.qty;
+    total += subtotal;
+    html += `
+      <div class="cart-item">
+        <div class="cart-item-info">
+          <div class="cart-item-name">${item.name}</div>
+          <div class="cart-item-price">R$ ${subtotal.toFixed(2).replace('.', ',')}</div>
+        </div>
+        <div class="qty-controls">
+          <button class="qty-btn" onclick="changeQty(${index}, -1)">-</button>
+          <span>${item.qty}</span>
+          <button class="qty-btn" onclick="changeQty(${index}, 1)">+</button>
+          <button class="cart-remove" onclick="removeFromCart(${index})" title="Remover">✕</button>
+        </div>
+      </div>`;
   });
-  html += `<div class="cart-total"><span>TOTAL:</span><span class="cart-total-value">R$ ${total.toFixed(2)}/mês</span></div><button class="checkout-btn" onclick="checkout()">💬 FINALIZAR NO DISCORD</button>`;
+
+  html += `
+    <div class="cart-total">
+      <span>TOTAL:</span>
+      <span class="cart-total-value">R$ ${total.toFixed(2).replace('.', ',')}</span>
+    </div>
+    <div class="checkout-hint">
+      💡 Ao finalizar, seu código de pedido será gerado e copiado automaticamente para você colar no ticket do Discord.
+    </div>
+    <button class="checkout-btn" onclick="checkout()">💬 Finalizar Pedido no Discord</button>
+  `;
   body.innerHTML = html;
 }
+
 function checkout() {
   if (cart.length === 0) return;
-  let message = '🛒 *NOVO PEDIDO - KILLER STORE*\n\n', total = 0;
-  cart.forEach(item => { message += `• ${item.name} - R$ ${item.price.toFixed(2)}/mês\n`; total += item.price; });
-  message += `\n💰 *TOTAL: R$ ${total.toFixed(2)}/mês*`;
-  window.open('https://discord.gg/JJFfvUVMg', '_blank');
-  navigator.clipboard.writeText(message).then(() => showNotification('✓ Pedido copiado!')).catch(() => alert(message));
+
+  const id = 'KLL-' + Math.random().toString(36).substring(2, 8).toUpperCase();
+  const total = cart.reduce((sum, item) => sum + item.price * item.qty, 0);
+  const list = cart
+    .map(item => `▪️ ${item.qty}x ${item.name} — R$ ${(item.price * item.qty).toFixed(2).replace('.', ',')}`)
+    .join('\n');
+
+  const msg = `🛒 **NOVO PEDIDO - KILLER STORE**\n🆔 **ID:** \`${id}\`\n\n📦 **Itens:**\n${list}\n\n💰 **Total:** R$ ${total.toFixed(2).replace('.', ',')}\n\n*Aguardo instruções de pagamento!*`;
+
+  navigator.clipboard.writeText(msg)
+    .then(() => {
+      showNotification(`✅ Pedido ${id} copiado! Cole no Discord.`);
+      setTimeout(() => window.open('https://discord.gg/JJFfvUVMg', '_blank'), 800);
+    })
+    .catch(() => {
+      alert(`Pedido ${id} gerado! Copie a mensagem abaixo e cole no Discord:\n\n${msg}`);
+      window.open('https://discord.gg/JJFfvUVMg', '_blank');
+    });
 }
+
 function showNotification(text) {
+  const existing = document.querySelector('.ks-toast');
+  if (existing) existing.remove();
+
   const notif = document.createElement('div');
+  notif.className = 'ks-toast';
   notif.textContent = text;
-  notif.style.cssText = 'position:fixed;bottom:30px;right:30px;background:linear-gradient(135deg,#00f0ff,#0080ff);color:#000;padding:15px 25px;border-radius:8px;font-family:Rajdhani;font-weight:700;font-size:14px;text-transform:uppercase;letter-spacing:1px;box-shadow:0 0 30px rgba(0,240,255,0.6);z-index:3000;';
+  notif.style.cssText = 'position:fixed;bottom:26px;right:26px;background:linear-gradient(135deg,#00f0ff,#0080ff);color:#000;padding:14px 22px;border-radius:8px;font-family:Rajdhani,sans-serif;font-weight:800;font-size:14px;text-transform:uppercase;letter-spacing:1px;box-shadow:0 0 25px rgba(0,240,255,0.6);z-index:3000;transition:opacity 0.3s ease;';
   document.body.appendChild(notif);
-  setTimeout(() => { notif.style.opacity = '0'; notif.style.transition = 'opacity 0.3s'; setTimeout(() => notif.remove(), 300); }, 2000);
+
+  setTimeout(() => {
+    notif.style.opacity = '0';
+    setTimeout(() => notif.remove(), 300);
+  }, 2400);
 }
 
-const observer = new IntersectionObserver((entries) => { entries.forEach(entry => { if (entry.isIntersecting) entry.target.classList.add('visible'); }); }, { threshold: 0.1 });
-document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+// ===== ANIMAÇÃO AO ROLAR =====
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) entry.target.classList.add('visible');
+  });
+}, { threshold: 0.1 });
 
-document.getElementById('cartModal').addEventListener('click', e => { if (e.target.id === 'cartModal') closeCart(); });
+document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+document.getElementById('cartModal').addEventListener('click', e => {
+  if (e.target.id === 'cartModal') closeCart();
+});
+
+// Inicializa contador ao carregar página
+updateCartCount();
