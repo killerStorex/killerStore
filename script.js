@@ -28,7 +28,6 @@ function animateStars() {
   ctx.fillStyle = 'rgba(3, 3, 10, 0.2)';
   ctx.fillRect(0, 0, canvas.width, canvas.height);
 
-  // Leve parallax seguindo o mouse
   const offsetX = (mouseX - canvas.width / 2) * 0.04;
   const offsetY = (mouseY - canvas.height / 2) * 0.04;
   const cx = canvas.width / 2 - offsetX;
@@ -102,16 +101,16 @@ function closeMobileMenu() {
   document.getElementById('navLinks').classList.remove('active');
 }
 
-// ===== FILTRO DE PRODUTOS =====
+// ===== FILTRO DE PACOTES POR BLOCO =====
 function filterProducts(category, btn) {
   document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
   btn.classList.add('active');
 
-  document.querySelectorAll('#productsGrid .product-card').forEach(card => {
-    if (category === 'all' || card.dataset.category === category) {
-      card.classList.remove('hidden');
+  document.querySelectorAll('.category-block').forEach(block => {
+    if (category === 'all' || block.dataset.group === category) {
+      block.classList.remove('hidden');
     } else {
-      card.classList.add('hidden');
+      block.classList.add('hidden');
     }
   });
 }
@@ -175,7 +174,7 @@ function closeCart() {
 function renderCart() {
   const body = document.getElementById('cartBody');
   if (cart.length === 0) {
-    body.innerHTML = '<div class="cart-empty">Seu carrinho está vazio.<br><small>Escolha um plano na loja para começar.</small></div>';
+    body.innerHTML = '<div class="cart-empty">Seu carrinho está vazio.<br><small>Escolha um pacote na loja para começar.</small></div>';
     return;
   }
 
